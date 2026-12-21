@@ -14,6 +14,14 @@ create table if not exists public.christmas_registrations (
 create index if not exists christmas_registrations_registered_at_idx
   on public.christmas_registrations (registered_at desc, id desc);
 
+create unique index if not exists christmas_registrations_duplicate_idx
+  on public.christmas_registrations (
+    lower(regexp_replace(btrim(child_name), '[[:space:]]+', ' ', 'g')),
+    wing,
+    flat_number,
+    whatsapp
+  );
+
 -- Browser clients receive no table access. Server requests use the private service-role key.
 alter table public.christmas_registrations enable row level security;
 

@@ -1,5 +1,37 @@
 const form = document.getElementById('registrationForm');
 const success = document.getElementById('formSuccess');
+const submitButton = form.querySelector('button[type="submit"]');
+const registrationDialog = document.getElementById('registrationDialog');
+const registrationDialogTitle = document.getElementById('registrationDialogTitle');
+const registrationDialogMessage = document.getElementById('registrationDialogMessage');
+const registrationDialogIcon = document.getElementById('registrationDialogIcon');
+const registrationDialogArt = document.getElementById('registrationDialogArt');
+const registrationDialogClose = document.getElementById('registrationDialogClose');
+
+function openRegistrationDialog({ duplicate = false, title, message }) {
+  registrationDialogTitle.textContent = title;
+  registrationDialogMessage.textContent = message;
+  registrationDialogIcon.textContent = duplicate ? '!' : '✓';
+  registrationDialogArt.classList.toggle('is-error', duplicate);
+  registrationDialogArt.classList.toggle('is-success', !duplicate);
+  if (!registrationDialog.open) registrationDialog.showModal();
+  if (!reduceMotion) {
+    registrationDialogArt.animate(
+      [
+        { transform: 'scale(.4) rotate(-12deg)', opacity: 0 },
+        { transform: 'scale(1.12) rotate(4deg)', opacity: 1, offset: 0.7 },
+        { transform: 'scale(1) rotate(0deg)', opacity: 1 }
+      ],
+      { duration: 650, easing: 'cubic-bezier(.2,.75,.25,1)' }
+    );
+  }
+  registrationDialogClose.focus();
+}
+
+registrationDialogClose.addEventListener('click', () => registrationDialog.close());
+registrationDialog.addEventListener('click', event => {
+  if (event.target === registrationDialog) registrationDialog.close();
+});
 
 // Soft, low density snowfall adds a little movement without blocking clicks.
 const snowCanvas = document.querySelector('.snowfall');
@@ -59,18 +91,37 @@ form.addEventListener('submit', event => {
   };
   success.textContent = 'Saving your registration…';
   success.classList.add('show');
+  submitButton.disabled = true;
   fetch('/api/registrations', {
     method: 'POST',
     headers: { 'Content-Type': 'application/json' },
     body: JSON.stringify(registration)
   }).then(async response => {
     const result = await response.json();
-    if (!response.ok) throw new Error(result.error || 'Could not save registration. Please try again.');
+    if (!response.ok) {
+      const error = new Error(result.error || 'Could not save registration. Please try again.');
+      error.status = response.status;
+      error.duplicate = Boolean(result.duplicate);
+      throw error;
+    }
     success.textContent = `Thank you! ${result.childName} is on the Secret Santa list.`;
     form.reset();
+    openRegistrationDialog({
+      title: 'Registration complete!',
+      message: `Thank you! ${result.childName} has been registered for the Secret Santa celebration.`
+    });
   }).catch(error => {
     success.textContent = error.message || 'Could not reach the registration service. Please try again.';
     success.classList.add('show');
+    if (error.duplicate || error.status === 409) {
+      openRegistrationDialog({
+        duplicate: true,
+        title: 'Already registered',
+        message: error.message || 'This child is already registered for the Secret Santa event.'
+      });
+    }
+  }).finally(() => {
+    submitButton.disabled = false;
   });
 });
 
