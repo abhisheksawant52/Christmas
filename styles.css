@@ -169,6 +169,7 @@ body{background:#0b120d;color:#f5f3ec;overflow-x:hidden}
 @media(max-width:380px){.home-topbar{padding:0 12px}.brand-copy{font-size:17px}.home-topbar .nav-admin{padding:6px 7px}.hero{padding-left:17px;padding-right:17px}.hero h1{font-size:74px}.hero-actions{gap:12px}.hero-secondary{font-size:8px}.hero-bottom{left:17px;right:17px}}
 .hero{background:radial-gradient(ellipse at 75% 48%,rgba(224,117,77,.29),transparent 43%),linear-gradient(120deg,rgba(116,42,40,.96),rgba(141,57,50,.94) 58%,rgba(101,37,34,.97))}
 @media(max-width:760px){.snowfall{opacity:.12}.hero{background:radial-gradient(ellipse at 75% 42%,rgba(224,117,77,.25),transparent 48%),linear-gradient(145deg,rgba(116,42,40,.94),rgba(141,57,50,.91) 58%,rgba(101,37,34,.96))}}
+@media(max-width:760px){.hero{isolation:isolate;z-index:0}.ticker,.event-strip{position:relative;z-index:1}.hero-bottom{display:none}.hero-art{position:relative;z-index:0;flex:none;overflow:hidden}.hero-art .santa-figure{z-index:1}.hero-stamp,.art-ring,.art-caption{z-index:2}}
 
 /* Christmas red palette */
 :root{--forest:#762d2b;--deep:#4b1c20;--green:#8f302c;--red:#a83c35;--gold:#edc982;--cream:#faf5ef;--ink:#382321;--mint:#f0dfd8}
