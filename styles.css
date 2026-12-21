@@ -1230,7 +1230,6 @@ body{font-family:var(--sans);font-size:16px;line-height:1.7}
 @media(max-width:760px){
   .snow-globe{top:3px;width:min(100%,238px)}
   .snow-globe-base{bottom:4px;width:190px;height:23px}
-  .mini-christmas-tree{left:6px;bottom:28px;scale:.78;transform-origin:bottom left}
   .hero-art .ornament[data-parallax]{translate:0 var(--ornament-scroll-y,0px) 20px}
   .hero-countdown-units b{min-width:2ch;height:1.7em;padding:2px 3px;font-size:11px}
 }
@@ -1353,9 +1352,9 @@ body{font-family:var(--sans);font-size:16px;line-height:1.7}
 .hero-art .hero-3d-cast{
   position:absolute;
   z-index:5;
-  left:42%;
+  left:50%;
   bottom:0;
-  width:min(68%,360px);
+  width:min(78%,380px);
   max-height:100%;
   height:auto;
   object-fit:contain;
