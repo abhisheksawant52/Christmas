@@ -28,7 +28,8 @@ function renderRows() {
     cell(row, String(index + 1).padStart(2, '0'));
     cell(row, item.childName);
     cell(row, String(item.age));
-    cell(row, item.wingFlat);
+    cell(row, item.wing);
+    cell(row, item.flatNumber);
     cell(row, `+91 ${item.whatsapp}`);
     cell(row, new Intl.DateTimeFormat('en-IN', { day: '2-digit', month: 'short', year: 'numeric', hour: 'numeric', minute: '2-digit' }).format(new Date(item.registeredAt)));
     const actionCell = document.createElement('td');
@@ -53,7 +54,8 @@ function openEditor(item = null) {
   document.getElementById('editorTitle').textContent = item ? `Edit ${item.childName}` : 'Add a child';
   document.getElementById('editChildName').value = item?.childName || '';
   document.getElementById('editAge').value = item?.age || '';
-  document.getElementById('editWingFlat').value = item?.wingFlat || '';
+  document.getElementById('editWing').value = item?.wing || '';
+  document.getElementById('editFlatNumber').value = item?.flatNumber || '';
   document.getElementById('editWhatsapp').value = item?.whatsapp || '';
   childEditor.hidden = false;
   document.getElementById('editChildName').focus();
@@ -87,7 +89,8 @@ childEditor.addEventListener('submit', async event => {
   const payload = {
     childName: String(data.get('childName')).trim(),
     age: Number(data.get('age')),
-    wingFlat: String(data.get('wingFlat')).trim(),
+    wing: String(data.get('wing')).trim(),
+    flatNumber: String(data.get('flatNumber')).trim(),
     whatsapp: String(data.get('whatsapp')).trim()
   };
   const saveButton = childEditor.querySelector('button[type="submit"]');
@@ -122,9 +125,9 @@ document.getElementById('printButton').addEventListener('click', () => {
   window.print();
 });
 document.getElementById('csvButton').addEventListener('click', () => {
-  const columns = ['Child full name', 'Age', 'Wing and flat', 'Parent or guardian WhatsApp', 'Registered at'];
+  const columns = ['Child full name', 'Age', 'Wing', 'Flat number', 'Parent or guardian WhatsApp', 'Registered at'];
   const escapeCsv = value => `"${String(value ?? '').replaceAll('"', '""')}"`;
-  const csv = [columns, ...registrations.map(item => [item.childName, item.age, item.wingFlat, item.whatsapp, item.registeredAt])]
+  const csv = [columns, ...registrations.map(item => [item.childName, item.age, item.wing, item.flatNumber, item.whatsapp, item.registeredAt])]
     .map(row => row.map(escapeCsv).join(',')).join('\r\n');
   const blob = new Blob(['\ufeff', csv], { type: 'text/csv;charset=utf-8' });
   const url = URL.createObjectURL(blob);

@@ -52,7 +52,8 @@ form.addEventListener('submit', event => {
   const registration = {
     childName: String(data.get('childName')).trim(),
     age: Number(data.get('age')),
-    wingFlat: String(data.get('wingFlat')).trim(),
+    wing: String(data.get('wing')).trim(),
+    flatNumber: String(data.get('flatNumber')).trim(),
     whatsapp: String(data.get('whatsapp')).trim(),
     registeredAt: new Date().toISOString()
   };
