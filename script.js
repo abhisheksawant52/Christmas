@@ -44,6 +44,8 @@ const publicRegistrationStatus = document.getElementById('publicRegistrationStat
 const publicRegistrationSearch = document.getElementById('publicRegistrationSearch');
 const clearRegistrationSearch = document.getElementById('clearRegistrationSearch');
 const heroCountdown = document.getElementById('heroCountdown');
+const countdownTitle = heroCountdown.querySelector('.hero-countdown-title');
+const registrationClosedNotice = document.getElementById('registrationClosedNotice');
 const countdownElements = {
   days: document.getElementById('countdownDays'),
   hours: document.getElementById('countdownHours'),
@@ -52,8 +54,10 @@ const countdownElements = {
 };
 const countdownMessage = document.getElementById('countdownMessage');
 const registrationDeadline = Date.parse('2026-12-26T00:00:00+05:30');
+const eventStart = Date.parse('2026-12-27T16:00:00+05:30');
 let lastDisplayedNames = null;
 let registeredNames = [];
+let lastCountdownState = null;
 
 function updateCountdownUnit(unit, value) {
   const element = countdownElements[unit];
@@ -73,14 +77,31 @@ function updateCountdownUnit(unit, value) {
 }
 
 function updateRegistrationCountdown() {
-  const remaining = registrationDeadline - Date.now();
-  if (remaining <= 0) {
+  const now = Date.now();
+  const registrationClosed = now >= registrationDeadline;
+  const eventStarted = now >= eventStart;
+  const countdownState = eventStarted ? 'event' : registrationClosed ? 'closed' : 'open';
+  const stateMessage = eventStarted
+    ? 'Registration is closed. The Christmas event has started.'
+    : registrationClosed
+      ? 'Registration has closed. The countdown now shows time until the Christmas event.'
+      : '';
+  if (lastCountdownState !== countdownState) {
+    registrationClosedNotice.hidden = !registrationClosed;
+    countdownMessage.textContent = stateMessage;
+    lastCountdownState = countdownState;
+  }
+  const title = eventStarted ? 'Event underway' : registrationClosed ? 'Event starts in' : 'Time left';
+  if (countdownTitle.textContent !== title) countdownTitle.textContent = title;
+
+  if (eventStarted) {
     Object.keys(countdownElements).forEach(unit => updateCountdownUnit(unit, 0));
-    countdownMessage.textContent = 'Registration has closed.';
-    heroCountdown.setAttribute('aria-label', 'Registration has closed.');
+    heroCountdown.setAttribute('aria-label', 'Registration is closed. The Christmas event has started.');
     return;
   }
 
+  const target = registrationClosed ? eventStart : registrationDeadline;
+  const remaining = target - now;
   const seconds = Math.floor(remaining / 1000);
   const units = {
     days: Math.floor(seconds / 86400),
@@ -91,7 +112,10 @@ function updateRegistrationCountdown() {
   for (const [unit, value] of Object.entries(units)) {
     updateCountdownUnit(unit, value);
   }
-  heroCountdown.setAttribute('aria-label', `Time remaining to register: ${units.days} days, ${units.hours} hours, ${units.minutes} minutes, ${units.seconds} seconds.`);
+  const messagePrefix = registrationClosed
+    ? 'Registration closed. Time until the event starts'
+    : 'Time remaining to register';
+  heroCountdown.setAttribute('aria-label', `${messagePrefix}: ${units.days} days, ${units.hours} hours, ${units.minutes} minutes, ${units.seconds} seconds.`);
 }
 
 function renderRegistrationNames(animateEntries = true) {
