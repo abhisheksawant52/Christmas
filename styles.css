@@ -301,3 +301,69 @@ body{background:#fbf5ef;color:var(--ink)}
 .closing{background:linear-gradient(135deg,#742a28,#42191d)!important;color:#fff8ef}
 .detail-icon{color:#963a34;border-color:#eadbd3;background:#fbf6f0}
 @media(max-width:760px){.hero{background:radial-gradient(ellipse at 75% 42%,rgba(224,117,77,.28),transparent 48%),linear-gradient(145deg,#742a28,#963d35 58%,#682624)!important}}
+
+/* Editorial Christmas refresh: bolder type, richer red light and playful hero details. */
+:root{--display:'Bodoni Moda',Georgia,serif;--serif:'Bodoni Moda',Georgia,serif;--sans:'Manrope',Arial,sans-serif}
+body{font-family:var(--sans);font-size:16px;line-height:1.7}
+.topline{letter-spacing:.14em;font-weight:800}
+.hero{background:radial-gradient(ellipse at 70% 43%,rgba(247,169,106,.34),transparent 39%),radial-gradient(ellipse at 18% 90%,rgba(191,54,49,.38),transparent 44%),linear-gradient(122deg,#632323 0%,#963b35 54%,#6b2526 100%)!important}
+.hero:before{background:radial-gradient(circle at 70% 30%,#ffe2aa16,transparent 48%)}
+.hero-glow{background:radial-gradient(circle,#ffc26b3b,transparent 67%);filter:blur(10px)}
+.hero h1{font-family:'Barlow Condensed','Arial Narrow',sans-serif;font-size:clamp(78px,7.7vw,124px);font-weight:800;line-height:.79;letter-spacing:-.035em;text-shadow:0 4px 24px #37151536;margin:24px 0 20px}
+.hero h1 em{font-family:'Bodoni Moda',Georgia,serif;font-size:.82em;font-weight:600;letter-spacing:-.04em;color:#f4d38e;text-shadow:0 0 26px #f1bd6c39}
+.title-star{color:#ffe2a4;text-shadow:0 0 17px #ffd882a8}
+.hero-lead{font-family:'Bodoni Moda',Georgia,serif;font-size:clamp(23px,2vw,30px);font-weight:600;line-height:1.18}
+.hero-text{font-size:15px;line-height:1.75;color:#f2dcd2}
+.hero-secondary{font-size:12px}
+.host-line{align-items:center;gap:15px;margin-top:27px;color:#f8e8dd}
+.host-icon{width:52px;height:52px;flex:0 0 52px;font-size:25px;color:#ffe0a0;border-color:#f4d08a89;background:#ffffff0a;box-shadow:0 0 25px #efbb6930}
+.host-copy{display:grid;gap:1px;line-height:1.25}
+.host-copy .host-kicker{font-size:10px;font-weight:800;letter-spacing:.18em;color:#f4cf8e}
+.host-copy strong{font-family:'Bodoni Moda',Georgia,serif;font-size:clamp(26px,2.3vw,36px);font-weight:700;line-height:1.15;color:#fff8ef;letter-spacing:-.025em}
+.host-copy small{font-size:11px;letter-spacing:.04em;color:#edcfc4}
+.section-heading h2,.secret-copy h2,.register-intro h2,.closing h2{font-family:'Bodoni Moda',Georgia,serif;letter-spacing:-.035em}
+.section-heading h2,.register-intro h2{font-size:clamp(66px,7vw,100px)}
+.secret-copy h2{font-size:clamp(56px,6vw,82px)}
+.section-subtitle,.activity-card p,.secret-intro,.rules li p,.registration-steps ol,.register-intro>p:not(.eyebrow){font-size:15px;line-height:1.8}
+.activity-card h3,.registration-steps h3,.dress-code h2{font-family:'Bodoni Moda',Georgia,serif}
+.activity-card h3{font-size:37px}
+.hero-art .gift{box-shadow:0 12px 28px #32171743;filter:drop-shadow(0 0 13px #f6c87536)}
+.gift-a{animation:christmas-gift-bob 3.8s ease-in-out infinite}
+.gift-b{animation:christmas-gift-bob 4.5s .45s ease-in-out infinite}
+.holiday-kid{position:absolute;z-index:5;bottom:20px;display:grid;place-items:center;font-size:clamp(42px,4.2vw,60px);line-height:1;filter:drop-shadow(0 9px 9px #36151467);animation:kid-cheer 3.4s ease-in-out infinite;transform-origin:50% 85%}
+.kid-left{left:5px;animation-delay:.2s}.kid-right{right:5px;animation-delay:1s}
+.kid-hat{position:absolute;z-index:1;left:15px;top:-8px;width:34px;height:24px;border-bottom:5px solid #fff1df;border-radius:48% 48% 5px 5px;background:linear-gradient(145deg,#e85a4a,#a9242a);transform:rotate(-25deg);box-shadow:0 4px 8px #45181935}
+.kid-hat{clip-path:polygon(0 100%,20% 50%,76% 0,100% 100%)}
+.kid-hat:after{content:'';position:absolute;right:-3px;top:-4px;width:8px;height:8px;border-radius:50%;background:#fff5e9;box-shadow:0 0 8px #fff5e9}
+.hero-art .tree-star,.hero-art .ornament-a,.hero-art .ornament-c{filter:drop-shadow(0 0 11px #f7cf7c88)}
+.button-gold{box-shadow:0 10px 30px #43171948,0 0 22px #eac37438}
+.event-strip{border-radius:8px;box-shadow:0 16px 48px #6d2c2414}
+.activity-card{border-radius:10px;box-shadow:0 16px 40px #5428210b}
+.registration-form{border-radius:10px}
+@keyframes christmas-gift-bob{0%,100%{transform:translateY(0) rotate(-1deg)}50%{transform:translateY(-9px) rotate(2deg)}}
+@keyframes kid-cheer{0%,100%{transform:translateY(0) rotate(-3deg)}50%{transform:translateY(-8px) rotate(3deg)}}
+@media(max-width:1000px){.hero h1{font-size:clamp(75px,8vw,108px)}.hero-copy{width:55%}.host-copy strong{font-size:30px}}
+@media(max-width:760px){
+  .hero{padding:43px 21px 40px}
+  .hero-copy{width:100%}
+  .hero h1{font-size:clamp(68px,15.7vw,92px);line-height:.82;letter-spacing:-.03em;margin:20px 0 18px}
+  .hero h1 em{font-size:.8em}
+  .hero-lead{font-size:23px;max-width:540px}
+  .hero-text{font-size:14px}
+  .host-line{margin-top:22px;gap:12px}
+  .host-icon{width:45px;height:45px;flex-basis:45px;font-size:22px}
+  .host-copy .host-kicker{font-size:9px}
+  .host-copy strong{font-size:27px}
+  .host-copy small{font-size:10px}
+  .hero-art{height:350px}
+  .hero-art .santa-figure{width:245px;height:330px;right:calc(50% - 122px);bottom:0}
+  .holiday-kid{font-size:43px;bottom:17px}
+  .kid-left{left:2px}.kid-right{right:2px}
+  .kid-hat{left:10px;top:-7px;width:29px;height:21px}
+  .section-heading h2,.register-intro h2{font-size:clamp(57px,12vw,78px)}
+  .secret-copy h2{font-size:clamp(53px,11vw,72px)}
+  .section-subtitle,.activity-card p,.secret-intro,.rules li p,.registration-steps ol,.register-intro>p:not(.eyebrow){font-size:14px}
+  .activity-card h3{font-size:33px}
+}
+@media(max-width:380px){.hero h1{font-size:65px}.host-copy strong{font-size:24px}.hero-art{height:325px}.holiday-kid{font-size:38px}}
+@media(prefers-reduced-motion:reduce){.holiday-kid,.gift-a,.gift-b{animation:none}}
