@@ -73,3 +73,18 @@ form.addEventListener('submit', event => {
     success.classList.add('show');
   });
 });
+
+const animatedSections = document.querySelectorAll('.activities, .secret-section, .dress-code, .register-section, .closing, .activity-card, .gift-note, .registration-form');
+if (!reduceMotion && 'IntersectionObserver' in window) {
+  const revealObserver = new IntersectionObserver(entries => {
+    for (const entry of entries) {
+      if (!entry.isIntersecting) continue;
+      entry.target.classList.add('is-visible');
+      revealObserver.unobserve(entry.target);
+    }
+  }, { threshold: 0.12, rootMargin: '0px 0px -35px 0px' });
+  animatedSections.forEach(section => {
+    section.classList.add('reveal-ready');
+    revealObserver.observe(section);
+  });
+}

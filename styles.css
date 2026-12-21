@@ -252,3 +252,52 @@ footer{font-size:11px}
 @media(max-width:760px){.editor-grid{grid-template-columns:1fr 1fr}.editor-name{grid-column:1/-1}}
 /* Keep mobile hero artwork contained above the ticker and event details. */
 @media(max-width:760px){.hero{isolation:isolate;z-index:0;min-height:0;display:flex;flex-direction:column;align-items:stretch;gap:0;padding:48px 21px 44px}.hero-art{position:relative;inset:auto;top:auto;right:auto;z-index:0;flex:none;width:100%;height:340px;max-width:440px;margin:5px auto 0;overflow:hidden}.hero-art .santa-figure{width:250px;height:330px;max-width:75%;right:calc(50% - 125px);bottom:0;z-index:1}.hero-stamp,.art-ring,.art-caption{z-index:2}.hero-bottom{display:none}.ticker,.event-strip{position:relative;z-index:1}}
+/* Refined typography and gentle holiday motion */
+:root{--display:'Cormorant Garamond',Georgia,serif;--sans:'Manrope',Arial,sans-serif}
+body{font-family:var(--sans);font-size:16px;letter-spacing:.005em}
+.hero h1{font-family:var(--display);font-weight:700;font-size:clamp(88px,8.8vw,146px);line-height:.76;letter-spacing:-.045em}
+.hero h1 em{font-weight:600;font-style:italic}
+.section-heading h2,.secret-copy h2,.register-intro h2{font-family:var(--display);font-weight:700;line-height:.85;letter-spacing:-.025em}
+.activity-card h3,.registration-steps h3,.dress-code h2{font-family:var(--display);font-weight:700;letter-spacing:-.01em}
+.hero-copy{animation:christmas-rise .8s cubic-bezier(.2,.7,.2,1) both}
+.hero-art{animation:christmas-rise 1s .12s cubic-bezier(.2,.7,.2,1) both}
+.hero-stamp{animation:christmas-stamp 6s ease-in-out infinite}
+.hero-art .ornament-a{animation:christmas-twinkle 2.8s ease-in-out infinite}
+.hero-art .ornament-b{animation:christmas-bob 4s ease-in-out infinite}
+.hero-art .ornament-c{animation:christmas-twinkle 3.2s .7s ease-in-out infinite}
+.gift-a{animation:christmas-bob 4.4s .2s ease-in-out infinite}
+.gift-b{animation:christmas-bob 4s .8s ease-in-out infinite}
+.button-gold{position:relative;isolation:isolate;overflow:hidden}
+.button-gold:after{content:'';position:absolute;top:-80%;bottom:-80%;left:-45%;width:28%;transform:rotate(22deg);background:linear-gradient(90deg,transparent,#ffffff45,transparent);animation:christmas-sheen 5s 1.2s ease-in-out infinite;z-index:-1}
+.activity-card{transition:transform .28s ease,box-shadow .28s ease,border-color .28s ease}
+.activity-card:hover{border-color:#b63b3245;transform:translateY(-7px)}
+.registration-form{transition:box-shadow .3s ease,transform .3s ease}
+.registration-form:focus-within{box-shadow:0 22px 55px #193d2820}
+.reveal-ready{opacity:0;transform:translateY(22px);transition:opacity .65s ease,transform .65s cubic-bezier(.2,.7,.2,1)}
+.reveal-ready.is-visible{opacity:1;transform:translateY(0)}
+.activity-grid .activity-card:nth-child(2){transition-delay:.1s}
+@keyframes christmas-rise{from{opacity:0;transform:translateY(18px)}to{opacity:1;transform:translateY(0)}}
+@keyframes christmas-stamp{0%,100%{transform:rotate(10deg) translateY(0)}50%{transform:rotate(6deg) translateY(-8px)}}
+@keyframes christmas-twinkle{0%,100%{opacity:.55;transform:scale(.85)}50%{opacity:1;transform:scale(1.18)}}
+@keyframes christmas-bob{0%,100%{translate:0 0}50%{translate:0 -5px}}
+@keyframes christmas-sheen{0%,65%,100%{left:-45%}35%{left:130%}}
+@media(max-width:1000px){.hero h1{font-size:clamp(80px,9.5vw,125px)}}
+@media(max-width:760px){.hero h1{font-size:clamp(76px,17vw,104px);line-height:.79}.section-heading h2,.secret-copy h2,.register-intro h2{font-size:clamp(58px,13vw,79px)}.hero-copy,.hero-art{animation-duration:.65s}.activity-card:hover{transform:none}}
+@media(prefers-reduced-motion:reduce){.hero-copy,.hero-art,.hero-stamp,.hero-art .ornament-a,.hero-art .ornament-b,.hero-art .ornament-c,.gift-a,.gift-b,.button-gold:after{animation:none}.reveal-ready{opacity:1;transform:none;transition:none}.activity-card,.registration-form{transition:none}}
+
+/* Complete Christmas red and warm cream palette. */
+:root{--forest:#7b2928;--deep:#42191d;--green:#963a34;--mint:#f2e1dc;--red:#b63b32;--cream:#fbf5ef;--ink:#382321;--muted:#806e68;--gold:#edc982;--line:#ffffff24}
+body{background:#fbf5ef;color:var(--ink)}
+.topline,.ticker{background:#b63b32!important;color:#fff8ef!important}
+.home-topbar,footer{background:#42191d!important;color:#fff8ef}
+.hero{background:radial-gradient(ellipse at 75% 48%,rgba(224,117,77,.34),transparent 43%),linear-gradient(120deg,#742a28,#963d35 58%,#682624)!important}
+.event-strip{background:#fffdfa!important;color:var(--ink)!important;border-color:#eadbd3}
+.event-strip>div{border-color:#eadbd3}.event-strip small{color:#8a7770}.event-strip strong{color:#542326!important}.event-strip p span{color:#806e68}
+.activities{background:#fbf5ef;color:var(--ink)}
+.activity-card{background:#fffdfa;border-color:#eadbd3}.activity-card:nth-child(2){background:#f6e7e1}
+.secret-section{background:radial-gradient(ellipse at 85% 50%,#853331,#42191d 68%)!important}
+.dress-code{background:#b63b32!important;color:#fff8ef}.register-section{background:#fbf5ef!important;color:var(--ink)}
+.registration-steps{background:#f6e7e1;border-left-color:#b63b32}.registration-form{background:#fffdfa;border-color:#eadbd3}
+.closing{background:linear-gradient(135deg,#742a28,#42191d)!important;color:#fff8ef}
+.detail-icon{color:#963a34;border-color:#eadbd3;background:#fbf6f0}
+@media(max-width:760px){.hero{background:radial-gradient(ellipse at 75% 42%,rgba(224,117,77,.28),transparent 48%),linear-gradient(145deg,#742a28,#963d35 58%,#682624)!important}}

@@ -10,8 +10,8 @@ let registrations = [];
 async function loadRegistrations() {
   const response = await fetch('/api/admin/registrations');
   if (response.status === 401) { dashboard.hidden = true; loginForm.hidden = false; return false; }
-  if (!response.ok) throw new Error('Could not load registrations. Please refresh.');
   const result = await response.json();
+  if (!response.ok) throw new Error(result.error || 'Could not load registrations. Please refresh.');
   registrations = result.registrations;
   renderRows();
   return true;
@@ -27,11 +27,14 @@ function renderRows() {
     const row = document.createElement('tr');
     cell(row, String(index + 1).padStart(2, '0'));
     cell(row, item.childName);
-    cell(row, String(item.age));
+    cell(row, item.age === '' || item.age == null ? '—' : String(item.age));
     cell(row, item.wing);
     cell(row, item.flatNumber);
-    cell(row, `+91 ${item.whatsapp}`);
-    cell(row, new Intl.DateTimeFormat('en-IN', { day: '2-digit', month: 'short', year: 'numeric', hour: 'numeric', minute: '2-digit' }).format(new Date(item.registeredAt)));
+    cell(row, item.whatsapp ? `+91 ${item.whatsapp}` : '—');
+    const registeredAt = item.registeredAt ? new Date(item.registeredAt) : null;
+    cell(row, registeredAt && !Number.isNaN(registeredAt.getTime())
+      ? new Intl.DateTimeFormat('en-IN', { day: '2-digit', month: 'short', year: 'numeric', hour: 'numeric', minute: '2-digit' }).format(registeredAt)
+      : '—');
     const actionCell = document.createElement('td');
     const editButton = document.createElement('button');
     editButton.type = 'button';
@@ -73,10 +76,10 @@ loginForm.addEventListener('submit', async event => {
   if (!response.ok) { loginMessage.textContent = result.error || 'Sign in failed.'; return; }
   loginForm.hidden = true;
   dashboard.hidden = false;
-  try { await loadRegistrations(); } catch (error) { loginMessage.textContent = error.message; }
+  try { await loadRegistrations(); } catch (error) { document.getElementById('lastUpdated').textContent = error.message; }
 });
 document.getElementById('refreshButton').addEventListener('click', async () => {
-  try { await loadRegistrations(); } catch { document.getElementById('lastUpdated').textContent = 'Could not refresh. Try again.'; }
+  try { await loadRegistrations(); } catch (error) { document.getElementById('lastUpdated').textContent = error.message || 'Could not refresh. Try again.'; }
 });
 document.getElementById('addChildButton').addEventListener('click', () => openEditor());
 document.getElementById('closeEditorButton').addEventListener('click', closeEditor);

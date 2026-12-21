@@ -21,6 +21,16 @@ alter table public.registrations
   add column if not exists whatsapp text,
   add column if not exists registered_at timestamptz default now();
 
+-- Bring values forward from common column names used by earlier table versions.
+update public.registrations r
+set child_name = coalesce(nullif(r.child_name, ''), nullif(to_jsonb(r)->>'child_full_name', ''), nullif(to_jsonb(r)->>'child_fullname', ''), nullif(to_jsonb(r)->>'childName', ''), nullif(to_jsonb(r)->>'full_name', ''), nullif(to_jsonb(r)->>'fullName', ''), nullif(to_jsonb(r)->>'name', ''), nullif(to_jsonb(r)->>'child', ''), r.child_name),
+    age = coalesce(r.age, case when coalesce(to_jsonb(r)->>'child_age', to_jsonb(r)->>'childAge', to_jsonb(r)->>'Age') ~ '^[0-9]{1,2}$' then coalesce(to_jsonb(r)->>'child_age', to_jsonb(r)->>'childAge', to_jsonb(r)->>'Age')::integer end),
+    wing = coalesce(nullif(r.wing, ''), nullif(to_jsonb(r)->>'wing_name', ''), nullif(to_jsonb(r)->>'Wing', ''), r.wing),
+    flat_number = coalesce(nullif(r.flat_number, ''), nullif(to_jsonb(r)->>'flatNumber', ''), nullif(to_jsonb(r)->>'flat_no', ''), nullif(to_jsonb(r)->>'apartment_number', ''), r.flat_number),
+    wing_flat = coalesce(nullif(r.wing_flat, ''), nullif(to_jsonb(r)->>'wingFlat', ''), nullif(to_jsonb(r)->>'wing_flat_no', ''), r.wing_flat),
+    whatsapp = coalesce(nullif(r.whatsapp, ''), nullif(to_jsonb(r)->>'parent_whatsapp', ''), nullif(to_jsonb(r)->>'parent_whatsapp_number', ''), nullif(to_jsonb(r)->>'guardian_whatsapp', ''), nullif(to_jsonb(r)->>'mother_whatsapp', ''), nullif(to_jsonb(r)->>'mothers_whatsapp', ''), nullif(to_jsonb(r)->>'motherWhatsapp', ''), nullif(to_jsonb(r)->>'whatsapp_number', ''), nullif(to_jsonb(r)->>'phone', ''), nullif(to_jsonb(r)->>'phone_number', ''), nullif(to_jsonb(r)->>'mobile', ''), nullif(to_jsonb(r)->>'mobile_number', ''), r.whatsapp),
+    registered_at = coalesce(nullif(to_jsonb(r)->>'created_at', '')::timestamptz, nullif(to_jsonb(r)->>'createdAt', '')::timestamptz, r.registered_at);
+
 update public.registrations
 set wing = split_part(wing_flat, '-', 1),
     flat_number = substring(wing_flat from position('-' in wing_flat) + 1)
