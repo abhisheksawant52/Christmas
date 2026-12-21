@@ -48,3 +48,7 @@ td:nth-child(2){color:#542326}
 .row-delete{color:#a12f2c;border-color:#e7c9c2}.row-delete:hover{background:#fff0ed;border-color:#c75b50}
 .row-delete:disabled{opacity:.55;cursor:wait}
 @media(max-width:760px){.row-edit,.row-delete{margin-right:3px;padding:5px 7px}}
+.admin-heading{position:relative}
+.admin-heading::after{content:"\1F36B";position:absolute;right:4%;top:12px;font-size:29px;opacity:.58;animation:sweet-drift 4.8s ease-in-out infinite;pointer-events:none}
+@media(max-width:700px){.admin-heading::after{right:8px;top:-16px;font-size:21px}}
+@media(prefers-reduced-motion:reduce){.admin-heading::after{animation:none}}

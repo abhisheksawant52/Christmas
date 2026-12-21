@@ -372,3 +372,32 @@ body{font-family:var(--sans);font-size:16px;line-height:1.7}
 }
 @media(max-width:380px){.hero h1{font-size:52px}.host-copy strong{font-size:17px;max-width:200px}.hero-art{height:235px}.hero-art .santa-figure{width:157px;height:235px;right:calc(50% - 78px)}.hero-children{width:78px;left:1px}}
 @media(prefers-reduced-motion:reduce){.hero-children,.gift-a,.gift-b{animation:none}}
+
+/* Christmas sweets and candy accents throughout the page. */
+.activities{background:linear-gradient(135deg,#782928,#552126)!important;color:#fff8ef}
+.activity-card{position:relative;overflow:hidden}
+.activity-card::after{position:absolute;right:17px;top:14px;font-size:27px;line-height:1;opacity:.78;filter:drop-shadow(0 3px 5px #4b201d2b);animation:sweet-drift 4.8s ease-in-out infinite;pointer-events:none}
+.santa-card::after{content:"\1F36B"}
+.hunt-card::after{content:"\1F370";animation-delay:.7s}
+.event-strip{position:relative;overflow:hidden}
+.event-strip::after{content:"\1F36C";position:absolute;right:16px;top:9px;font-size:19px;opacity:.54;animation:sweet-drift 5.4s .3s ease-in-out infinite;pointer-events:none}
+.secret-section{position:relative}
+.secret-section::after{content:"\1F36B";position:absolute;right:5.5%;top:8%;font-size:31px;opacity:.5;filter:drop-shadow(0 0 10px #edc98238);animation:sweet-drift 5s 1.1s ease-in-out infinite;pointer-events:none}
+.dress-code{position:relative;overflow:hidden}
+.dress-code::after{content:"\1F370";position:absolute;right:8%;bottom:7px;font-size:29px;opacity:.72;animation:sweet-drift 4.5s .5s ease-in-out infinite;pointer-events:none}
+.register-section::after{content:"\1F36B";position:absolute;right:4%;top:8%;font-size:34px;opacity:.45;animation:sweet-drift 5.2s 1.4s ease-in-out infinite;pointer-events:none}
+.registration-form{position:relative;overflow:hidden}
+.form-top::after{content:"\1F36C";font-size:19px;line-height:1;opacity:.7;animation:sweet-twinkle 3.2s ease-in-out infinite}
+.closing{position:relative;overflow:hidden;background:radial-gradient(ellipse at 18% 80%,#a33a303b,transparent 42%),linear-gradient(135deg,#742a28,#42191d)!important}
+.closing::after{content:"\1F370";position:absolute;right:9%;top:15%;font-size:31px;opacity:.56;animation:sweet-drift 4.7s .8s ease-in-out infinite;pointer-events:none}
+@keyframes sweet-drift{0%,100%{transform:translateY(0) rotate(-8deg)}50%{transform:translateY(-9px) rotate(8deg)}}
+@keyframes sweet-twinkle{0%,100%{transform:scale(.92) rotate(-5deg);opacity:.55}50%{transform:scale(1.12) rotate(5deg);opacity:1}}
+@media(max-width:760px){
+  .event-strip::after{right:10px;top:6px;font-size:15px}
+  .activity-card::after{right:12px;top:12px;font-size:22px}
+  .secret-section::after{right:14px;top:9px;font-size:22px}
+  .dress-code::after{right:10px;bottom:3px;font-size:21px}
+  .register-section::after{right:12px;top:10px;font-size:23px}
+  .closing::after{right:14px;top:10px;font-size:22px}
+}
+@media(prefers-reduced-motion:reduce){.activity-card::after,.event-strip::after,.secret-section::after,.dress-code::after,.register-section::after,.form-top::after,.closing::after{animation:none}}
