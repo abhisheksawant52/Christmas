@@ -14,8 +14,20 @@
         <section class="print-header" aria-label="Print header"><div class="print-brand"><span>✦</span> GODREJ NEST <i>·</i> CULTURAL TEAM</div><div class="print-title-row"><div><p>CHRISTMAS CELEBRATION · 2026</p><h1>Little Santas <em>guest list</em></h1></div><div class="print-event-date">SUNDAY<br><strong>27 DECEMBER 2026</strong><br>4:00 PM · PODIUM, 7TH FLOOR</div></div><div class="print-meta"><strong id="printCount">0 children registered</strong><span>Prepared <time id="printPrepared"></time></span></div></section>
         <div class="dashboard-top"><div><p class="eyebrow dark">SECRET SANTA REGISTRATIONS</p><h2>Gift exchange list</h2></div><div class="admin-actions"><button id="refreshButton" class="admin-button" type="button">↻ Refresh</button><button id="csvButton" class="admin-button" type="button">Download CSV</button><button id="printButton" class="admin-button primary" type="button">Print / Save PDF</button><button id="logoutButton" class="admin-button" type="button">Sign out</button></div></div>
         <p class="print-hint">For a PDF, select <strong>Save as PDF</strong> in the print dialog.</p>
+        <div class="editor-toolbar"><button id="addChildButton" class="admin-button primary" type="button">+ Add child</button><span>Changes save straight to the event database.</span></div>
+        <form id="childEditor" class="child-editor" hidden>
+          <div class="editor-heading"><div><p class="eyebrow dark">ADMIN RECORD</p><h3 id="editorTitle">Add a child</h3></div><button id="closeEditorButton" class="editor-close" type="button" aria-label="Close editor">×</button></div>
+          <input id="editChildId" name="id" type="hidden">
+          <div class="editor-grid">
+            <div class="editor-field editor-name"><label for="editChildName">Child’s full name</label><input id="editChildName" name="childName" required maxlength="100" placeholder="Child’s full name"></div>
+            <div class="editor-field"><label for="editAge">Age</label><select id="editAge" name="age" required><option value="" disabled selected>Select age</option><option>1</option><option>2</option><option>3</option><option>4</option><option>5</option><option>6</option><option>7</option><option>8</option><option>9</option><option>10</option><option>11</option><option>12</option></select></div>
+            <div class="editor-field"><label for="editWingFlat">Wing &amp; flat</label><input id="editWingFlat" name="wingFlat" required maxlength="30" placeholder="e.g. A-1204"></div>
+            <div class="editor-field"><label for="editWhatsapp">Parent / guardian WhatsApp</label><div class="editor-phone"><span>+91</span><input id="editWhatsapp" name="whatsapp" type="tel" inputmode="numeric" pattern="[6-9][0-9]{9}" maxlength="10" required placeholder="10-digit number"></div></div>
+          </div>
+          <div class="editor-actions"><p id="editorMessage" role="status" aria-live="polite"></p><button id="cancelEditorButton" class="admin-button" type="button">Cancel</button><button class="admin-button primary" type="submit">Save child</button></div>
+        </form>
         <div class="list-meta"><span id="registrationCount">0 children registered</span><span id="lastUpdated">Updated just now</span></div>
-        <div class="table-wrap"><table><thead><tr><th>#</th><th>CHILD</th><th>AGE</th><th>WING / FLAT</th><th>PARENT / GUARDIAN WHATSAPP</th><th>REGISTERED</th></tr></thead><tbody id="registrationRows"></tbody></table></div>
+        <div class="table-wrap"><table><thead><tr><th>#</th><th>CHILD</th><th>AGE</th><th>WING / FLAT</th><th>PARENT / GUARDIAN WHATSAPP</th><th>REGISTERED</th><th>EDIT</th></tr></thead><tbody id="registrationRows"></tbody></table></div>
         <p id="emptyState" class="empty-state" hidden>No registrations yet. New sign-ups will appear when you refresh.</p><p class="privacy-foot">Keep this list private. It includes family contact details for event coordination.</p>
       </div>
     </section>

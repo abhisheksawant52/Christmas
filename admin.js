@@ -4,6 +4,7 @@ const rows = document.getElementById('registrationRows');
 const count = document.getElementById('registrationCount');
 const empty = document.getElementById('emptyState');
 const loginMessage = document.getElementById('loginMessage');
+const childEditor = document.getElementById('childEditor');
 let registrations = [];
 
 async function loadRegistrations() {
@@ -30,11 +31,37 @@ function renderRows() {
     cell(row, item.wingFlat);
     cell(row, `+91 ${item.whatsapp}`);
     cell(row, new Intl.DateTimeFormat('en-IN', { day: '2-digit', month: 'short', year: 'numeric', hour: 'numeric', minute: '2-digit' }).format(new Date(item.registeredAt)));
+    const actionCell = document.createElement('td');
+    const editButton = document.createElement('button');
+    editButton.type = 'button';
+    editButton.className = 'row-edit';
+    editButton.textContent = 'Edit';
+    editButton.setAttribute('aria-label', `Edit ${item.childName}`);
+    editButton.addEventListener('click', () => openEditor(item));
+    actionCell.append(editButton);
+    row.append(actionCell);
     rows.append(row);
   });
   count.textContent = `${registrations.length} ${registrations.length === 1 ? 'child' : 'children'} registered`;
   empty.hidden = registrations.length > 0;
   document.getElementById('lastUpdated').textContent = `Updated ${new Intl.DateTimeFormat('en-IN', { hour: 'numeric', minute: '2-digit', second: '2-digit' }).format(new Date())}`;
+}
+function openEditor(item = null) {
+  childEditor.reset();
+  document.getElementById('editorMessage').textContent = '';
+  document.getElementById('editChildId').value = item?.id || '';
+  document.getElementById('editorTitle').textContent = item ? `Edit ${item.childName}` : 'Add a child';
+  document.getElementById('editChildName').value = item?.childName || '';
+  document.getElementById('editAge').value = item?.age || '';
+  document.getElementById('editWingFlat').value = item?.wingFlat || '';
+  document.getElementById('editWhatsapp').value = item?.whatsapp || '';
+  childEditor.hidden = false;
+  document.getElementById('editChildName').focus();
+}
+function closeEditor() {
+  childEditor.hidden = true;
+  childEditor.reset();
+  document.getElementById('editorMessage').textContent = '';
 }
 loginForm.addEventListener('submit', async event => {
   event.preventDefault();
@@ -48,6 +75,40 @@ loginForm.addEventListener('submit', async event => {
 });
 document.getElementById('refreshButton').addEventListener('click', async () => {
   try { await loadRegistrations(); } catch { document.getElementById('lastUpdated').textContent = 'Could not refresh. Try again.'; }
+});
+document.getElementById('addChildButton').addEventListener('click', () => openEditor());
+document.getElementById('closeEditorButton').addEventListener('click', closeEditor);
+document.getElementById('cancelEditorButton').addEventListener('click', closeEditor);
+childEditor.addEventListener('submit', async event => {
+  event.preventDefault();
+  if (!childEditor.reportValidity()) return;
+  const data = new FormData(childEditor);
+  const id = String(data.get('id') || '');
+  const payload = {
+    childName: String(data.get('childName')).trim(),
+    age: Number(data.get('age')),
+    wingFlat: String(data.get('wingFlat')).trim(),
+    whatsapp: String(data.get('whatsapp')).trim()
+  };
+  const saveButton = childEditor.querySelector('button[type="submit"]');
+  const message = document.getElementById('editorMessage');
+  saveButton.disabled = true;
+  message.textContent = 'Saving to the database…';
+  try {
+    const response = await fetch('/api/admin/registrations', {
+      method: id ? 'PATCH' : 'POST',
+      headers: { 'Content-Type': 'application/json' },
+      body: JSON.stringify(id ? { ...payload, id: Number(id) } : payload)
+    });
+    const result = await response.json();
+    if (!response.ok) throw new Error(result.error || 'Could not save this child.');
+    closeEditor();
+    await loadRegistrations();
+  } catch (error) {
+    message.textContent = error.message || 'Could not save this child. Please try again.';
+  } finally {
+    saveButton.disabled = false;
+  }
 });
 document.getElementById('printButton').addEventListener('click', () => {
   const now = new Date();

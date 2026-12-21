@@ -8,7 +8,9 @@ const routes = {
   'POST /api/registrations': require('./api/registrations'),
   'POST /api/admin/login': require('./api/admin/login'),
   'POST /api/admin/logout': require('./api/admin/logout'),
-  'GET /api/admin/registrations': require('./api/admin/registrations')
+  'GET /api/admin/registrations': require('./api/admin/registrations'),
+  'POST /api/admin/registrations': require('./api/admin/registrations'),
+  'PATCH /api/admin/registrations': require('./api/admin/registrations')
 };
 const publicFiles = new Set(['index.html', 'admin.html', 'styles.css', 'admin.css', 'script.js', 'admin.js', 'christmas-santa.png']);
 const mime = { '.html': 'text/html; charset=utf-8', '.css': 'text/css; charset=utf-8', '.js': 'text/javascript; charset=utf-8', '.png': 'image/png' };
@@ -32,7 +34,7 @@ const server = http.createServer(async (req, res) => {
   const handler = routes[`${req.method} ${url.pathname}`];
   if (handler) {
     try {
-      req.body = req.method === 'POST' ? await readJson(req) : undefined;
+      req.body = ['POST', 'PATCH'].includes(req.method) ? await readJson(req) : undefined;
       res.status = status => { res.statusCode = status; return res; };
       res.json = data => {
         res.setHeader('Content-Type', 'application/json; charset=utf-8');

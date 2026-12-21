@@ -13,3 +13,9 @@ create index if not exists registrations_registered_at_idx
 
 -- Browser clients receive no table access. The server uses the private service-role key.
 alter table public.registrations enable row level security;
+
+-- Repair tables created before age was included, then refresh PostgREST's schema cache.
+alter table public.registrations
+  add column if not exists age integer check (age between 1 and 12);
+
+notify pgrst, 'reload schema';

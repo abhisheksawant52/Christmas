@@ -1,12 +1,32 @@
-const { getRegistrations } = require('../../lib/supabase');
+const { createRegistration, updateRegistration, getRegistrations } = require('../../lib/supabase');
 const { validSession } = require('../../lib/admin-auth');
 
 module.exports = async function handler(req, res) {
-  if (req.method !== 'GET') return res.status(405).json({ error: 'Method not allowed.' });
   if (!validSession(req)) return res.status(401).json({ error: 'Please sign in again.' });
   try {
-    const registrations = await getRegistrations();
-    return res.status(200).json({ registrations });
+    if (req.method === 'GET') {
+      const registrations = await getRegistrations();
+      return res.status(200).json({ registrations });
+    }
+    const childName = String(req.body?.childName || '').trim();
+    const age = Number(req.body?.age);
+    const wingFlat = String(req.body?.wingFlat || '').trim();
+    const whatsapp = String(req.body?.whatsapp || '').trim();
+    if (!childName || childName.length > 100 || !Number.isInteger(age) || age < 1 || age > 12 || !wingFlat || wingFlat.length > 30 || !/^[6-9]\d{9}$/.test(whatsapp)) {
+      return res.status(400).json({ error: 'Please check the name, age, flat number and 10-digit mobile number.' });
+    }
+    if (req.method === 'POST') {
+      const registration = await createRegistration({ childName, age, wingFlat, whatsapp });
+      return res.status(201).json(registration);
+    }
+    if (req.method === 'PATCH') {
+      const id = Number(req.body?.id);
+      if (!Number.isSafeInteger(id) || id < 1) return res.status(400).json({ error: 'Invalid child record.' });
+      const registration = await updateRegistration(id, { childName, age, wingFlat, whatsapp });
+      if (!registration) return res.status(404).json({ error: 'This child record was not found. Refresh the list and try again.' });
+      return res.status(200).json(registration);
+    }
+    return res.status(405).json({ error: 'Method not allowed.' });
   } catch (error) {
     console.error(error.message);
     return res.status(503).json({ error: 'Could not load registrations. Please try again.' });
