@@ -42,6 +42,7 @@ const publicRegistrationCount = document.getElementById('publicRegistrationCount
 const publicRegistrationCountLabel = document.getElementById('publicRegistrationCountLabel');
 const publicRegistrationStatus = document.getElementById('publicRegistrationStatus');
 const publicRegistrationSearch = document.getElementById('publicRegistrationSearch');
+const clearRegistrationSearch = document.getElementById('clearRegistrationSearch');
 const heroCountdown = document.getElementById('heroCountdown');
 const countdownElements = {
   days: document.getElementById('countdownDays'),
@@ -76,24 +77,47 @@ function updateRegistrationCountdown() {
   heroCountdown.setAttribute('aria-label', `Time remaining to register: ${units.days} days, ${units.hours} hours, ${units.minutes} minutes, ${units.seconds} seconds.`);
 }
 
-function renderRegistrationNames() {
+function renderRegistrationNames(animateEntries = true) {
+  if (publicRegistrationNames.getAttribute('aria-busy') === 'true') return;
   const searchTerm = publicRegistrationSearch.value.trim().toLowerCase();
   const visibleNames = registeredNames.filter(name => name.toLowerCase().includes(searchTerm));
   publicRegistrationNames.replaceChildren();
 
   if (visibleNames.length === 0) {
     const emptyItem = document.createElement('li');
-    emptyItem.textContent = registeredNames.length === 0 ? 'No registrations yet.' : 'No names match your search.';
+    emptyItem.className = 'roster-empty-state';
+    emptyItem.textContent = registeredNames.length === 0 ? 'No registrations yet.' : 'No names found. Try a different search.';
     publicRegistrationNames.append(emptyItem);
     return;
   }
 
   visibleNames.forEach((name, index) => {
     const item = document.createElement('li');
-    item.textContent = name;
+    if (!searchTerm) {
+      item.textContent = name;
+    } else {
+      let start = 0;
+      const lowerName = name.toLowerCase();
+      let matchIndex = lowerName.indexOf(searchTerm, start);
+      while (matchIndex !== -1) {
+        item.append(document.createTextNode(name.slice(start, matchIndex)));
+        const match = document.createElement('mark');
+        match.className = 'search-match';
+        match.textContent = name.slice(matchIndex, matchIndex + searchTerm.length);
+        item.append(match);
+        start = matchIndex + searchTerm.length;
+        matchIndex = lowerName.indexOf(searchTerm, start);
+      }
+      item.append(document.createTextNode(name.slice(start)));
+    }
     item.style.setProperty('--roster-index', String(Math.min(index, 12)));
+    if (!animateEntries) item.classList.add('no-entrance');
     publicRegistrationNames.append(item);
   });
+}
+
+function updateSearchClearButton() {
+  clearRegistrationSearch.hidden = publicRegistrationSearch.value.length === 0;
 }
 
 function renderPublicRegistrations(names) {
@@ -121,10 +145,12 @@ async function loadPublicRegistrations() {
     if (!Array.isArray(result.registrations) || result.registrations.some(item => typeof item.childName !== 'string')) {
       throw new Error('The registration list response was invalid.');
     }
+    publicRegistrationNames.setAttribute('aria-busy', 'false');
     renderPublicRegistrations(result.registrations.map(item => item.childName.trim()).filter(Boolean));
     publicRegistrationStatus.textContent = '';
   } catch (error) {
     publicRegistrationStatus.textContent = error.message || 'Could not load registered names. Please try again shortly.';
+    publicRegistrationNames.setAttribute('aria-busy', 'false');
     if (lastDisplayedNames === null) {
       publicRegistrationNames.replaceChildren();
       const errorItem = document.createElement('li');
@@ -134,7 +160,16 @@ async function loadPublicRegistrations() {
   }
 }
 
-publicRegistrationSearch.addEventListener('input', renderRegistrationNames);
+publicRegistrationSearch.addEventListener('input', () => {
+  updateSearchClearButton();
+  renderRegistrationNames(false);
+});
+clearRegistrationSearch.addEventListener('click', () => {
+  publicRegistrationSearch.value = '';
+  updateSearchClearButton();
+  renderRegistrationNames(false);
+  publicRegistrationSearch.focus();
+});
 updateRegistrationCountdown();
 window.setInterval(updateRegistrationCountdown, 1000);
 loadPublicRegistrations();

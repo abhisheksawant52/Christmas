@@ -666,19 +666,46 @@ body{font-family:var(--sans);font-size:16px;line-height:1.7}
 .public-registration-count{display:flex;align-items:baseline;gap:8px;margin:0;color:#68756b;font-size:12px}
 .public-registration-count strong{color:#963a34;font:700 35px/1 var(--serif);font-variant-numeric:tabular-nums}
 .public-roster-caption{margin:6px 0 0;color:#849087;font-size:10px}
+.public-registration-search-wrap{
+  position:relative;
+  width:min(100%,440px);
+  margin:0 0 15px;
+}
 .public-registration-search{
   display:block;
-  width:min(100%,440px);
+  width:100%;
   height:43px;
-  margin:0 0 15px;
-  padding:0 13px;
+  margin:0;
+  padding:0 42px 0 13px;
   border:1px solid #dfe5dd;
   border-radius:4px;
   background:#fff;
   color:#31463a;
   font:12px var(--sans);
 }
+.public-registration-search-clear{
+  position:absolute;
+  top:50%;
+  right:5px;
+  display:grid;
+  place-items:center;
+  width:32px;
+  height:32px;
+  padding:0;
+  border:0;
+  border-radius:50%;
+  background:transparent;
+  color:#657267;
+  font:24px/1 var(--sans);
+  cursor:pointer;
+  transform:translateY(-50%);
+  transition:background .18s ease,color .18s ease,transform .18s ease;
+}
+.public-registration-search-clear[hidden]{display:none}
+.public-registration-search-clear:hover{background:#f2eee4;color:#963a34;transform:translateY(-50%) scale(1.08)}
+.public-registration-search-clear:focus-visible{outline:2px solid #963a34;outline-offset:1px}
 .public-registration-search::placeholder{color:#929c93}
+.public-registration-search::-webkit-search-cancel-button{-webkit-appearance:none;appearance:none}
 .public-registration-search:focus-visible{outline:2px solid #963a34;outline-offset:2px}
 .public-registration-names{
   display:block;
@@ -713,8 +740,60 @@ body{font-family:var(--sans);font-size:16px;line-height:1.7}
   background:#c49b58;
   box-shadow:0 0 0 3px rgba(196,155,88,.13);
 }
+.public-registration-names li.roster-empty-state{
+  display:block;
+  padding:22px 12px;
+  border:1px dashed #ded8c8;
+  border-radius:5px;
+  background:#faf8f2;
+  color:#78847a;
+  text-align:center;
+}
+.public-registration-names li.roster-empty-state::before{display:none}
+.public-registration-names mark.search-match{
+  border-radius:2px;
+  background:#ffe5a6;
+  color:#742a28;
+  font-weight:700;
+  animation:search-match-glow .6s ease-out both;
+}
 .public-registration-names li:last-child{border-bottom:0}
-.public-registration-names li:hover{background:#f8f6ef}
+.public-registration-names li:not(.roster-empty-state):not(.roster-skeleton){
+  transition:background .18s ease,padding-left .18s ease;
+}
+@media(hover:hover){
+  .public-registration-names li:not(.roster-empty-state):not(.roster-skeleton):hover{
+    padding-left:16px;
+    background:#f8f6ef;
+  }
+}
+.public-registration-names li:focus-visible{
+  outline:2px solid #963a34;
+  outline-offset:-2px;
+}
+.public-registration-names li.roster-skeleton{
+  border-bottom:1px solid #e8ebe5;
+}
+.public-registration-names li.roster-skeleton::before{display:none}
+.roster-skeleton span{
+  display:block;
+  width:42%;
+  height:13px;
+  border-radius:999px;
+  background:linear-gradient(90deg,#ece9e0 20%,#f8f5ed 48%,#ece9e0 75%);
+  background-size:220% 100%;
+  animation:roster-shimmer 1.4s ease-in-out infinite;
+}
+.roster-skeleton:nth-child(2) span{width:58%}
+.roster-skeleton:nth-child(3) span{width:34%}
+.roster-skeleton:nth-child(4) span{width:49%}
+@keyframes roster-shimmer{
+  to{background-position:-220% 0}
+}
+@keyframes search-match-glow{
+  0%{background:#fff7d9;box-shadow:0 0 0 4px rgba(255,215,132,.35)}
+  100%{background:#ffe5a6;box-shadow:0 0 0 0 rgba(255,215,132,0)}
+}
 .public-registration-status{min-height:1.4em;margin:10px 0 0;color:#913b35;font-size:10px}
 @keyframes roster-name-in{
   from{opacity:0;transform:translateY(8px) scale(.96)}
@@ -740,7 +819,7 @@ body{font-family:var(--sans);font-size:16px;line-height:1.7}
 @media(prefers-reduced-motion:reduce){
   .public-registration::before,.public-registration::after,
   .hero-registration-deadline,.hero-countdown,
-  .hero-countdown-units>span:last-child b,.public-registration-names li{
+  .hero-countdown-units>span:last-child b,.public-registration-names li,.roster-skeleton span{
     animation:none;
   }
 }
@@ -756,3 +835,66 @@ body{font-family:var(--sans);font-size:16px;line-height:1.7}
 .draw-note-icon{display:grid;place-items:center;width:32px;height:32px;border-radius:50%;background:#963a34;color:#fff5dc;font-size:18px}
 .draw-note p{margin:0;font-size:13px;line-height:1.75}.draw-note strong{display:block;margin-bottom:4px;color:#742a28;font:700 19px/1.25 'Bodoni Moda',Georgia,serif}
 @media(max-width:760px){.draw-note{grid-template-columns:28px minmax(0,1fr);gap:10px;margin-top:22px;padding:15px 14px}.draw-note-icon{width:28px;height:28px;font-size:15px}.draw-note p{font-size:14px}.draw-note strong{font-size:18px}}
+.sticky-register-cta{
+  position:fixed;
+  right:22px;
+  bottom:22px;
+  z-index:9;
+  display:flex;
+  align-items:center;
+  justify-content:center;
+  gap:12px;
+  min-height:46px;
+  padding:0 18px;
+  border:1px solid #ffe0b1;
+  border-radius:999px;
+  background:linear-gradient(135deg,#ff8c70,#e83f58 56%,#c92e49);
+  box-shadow:0 8px 24px rgba(58,20,20,.3),0 0 16px rgba(255,117,105,.35);
+  color:#fffdf7;
+  font:700 11px var(--sans);
+  text-decoration:none;
+  animation:sticky-register-enter .65s .25s cubic-bezier(.2,.75,.25,1) both;
+  transition:transform .2s ease,box-shadow .2s ease;
+}
+.sticky-register-cta:hover{transform:translateY(-3px);box-shadow:0 12px 30px rgba(58,20,20,.38),0 0 22px rgba(255,117,105,.52)}
+.sticky-register-cta:focus-visible{
+  outline:3px solid #ffd98c;
+  outline-offset:4px;
+}
+.sticky-register-cta span:last-child{color:#ffe7a4;font-size:16px}
+@keyframes sticky-register-enter{
+  from{opacity:0;transform:translateY(14px) scale(.96)}
+  to{opacity:1;transform:translateY(0) scale(1)}
+}
+.home-page :is(.button,.home-topbar a,.registration-dialog-close):focus-visible{
+  outline:3px solid #ffd98c;
+  outline-offset:3px;
+}
+@media(max-width:760px){
+  .home-page{overflow-x:clip;padding-bottom:82px}
+  .sticky-register-cta{
+    right:auto;
+    bottom:max(12px,env(safe-area-inset-bottom));
+    left:50%;
+    min-width:190px;
+    min-height:46px;
+    transform:translateX(-50%);
+    animation-name:sticky-register-enter-mobile;
+  }
+  .sticky-register-cta:hover{transform:translate(-50%,-2px)}
+  .public-registration{padding-right:14px;padding-left:14px}
+  .public-roster-panel{padding:22px 16px}
+  .public-registration-search-wrap{width:100%}
+  .public-registration-search{height:46px;font-size:14px}
+  .public-registration-names li{min-height:44px;font-size:13px}
+}
+@keyframes sticky-register-enter-mobile{
+  from{opacity:0;transform:translate(-50%,14px) scale(.96)}
+  to{opacity:1;transform:translate(-50%,0) scale(1)}
+}
+@media(prefers-reduced-motion:reduce){
+  .roster-skeleton span{animation:none}
+  .sticky-register-cta,.public-registration-search-clear{animation:none;transition:none}
+  .public-registration-names mark.search-match{animation:none}
+  .public-registration-names li:not(.roster-empty-state):not(.roster-skeleton){transition:none}
+}

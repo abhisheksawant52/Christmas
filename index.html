@@ -11,7 +11,7 @@
   <link href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:wght@600;700;800&family=Bodoni+Moda:opsz,wght@6..96,500;6..96,600;6..96,700&family=Manrope:wght@400;500;600;700;800&display=swap" rel="stylesheet">
   <link rel="stylesheet" href="styles.css?v=coral-cta-2">
 </head>
-<body>
+<body class="home-page">
   <div class="topline"><span>✦ GODREJ NEST COMMUNITY EVENT</span><span class="topline-right">REGISTRATION CLOSES 25 DECEMBER 2026</span></div>
   <header class="topbar home-topbar"><a class="brand" href="#home"><span class="brand-mark">✦</span><span class="brand-copy">GODREJ NEST <small>CHRISTMAS CELEBRATION · 2026</small></span></a><nav class="nav-links" aria-label="Main navigation"><a href="#activities">Activities</a><a href="#gift-guide">Gift guide</a><a href="#register">Registration</a><a class="nav-admin" href="/admin.html">Admin ↗</a></nav><a class="nav-cta" href="#register">Register a child <span>↗</span></a></header>
   <canvas class="snowfall" aria-hidden="true"></canvas>
@@ -53,9 +53,15 @@
             </div>
             <p class="public-registration-count"><strong id="publicRegistrationCount">—</strong><span id="publicRegistrationCountLabel">children registered</span></p>
           </div>
-          <input class="public-registration-search" id="publicRegistrationSearch" type="search" placeholder="Search children by name" aria-label="Search registered children by name" autocomplete="off">
-          <ul class="public-registration-names" id="publicRegistrationNames" aria-label="Registered children's names">
-            <li>Loading names…</li>
+          <div class="public-registration-search-wrap">
+            <input class="public-registration-search" id="publicRegistrationSearch" type="search" placeholder="Search children by name" aria-label="Search registered children by name" aria-controls="publicRegistrationNames" autocomplete="off">
+            <button class="public-registration-search-clear" id="clearRegistrationSearch" type="button" aria-label="Clear name search" hidden><span aria-hidden="true">×</span></button>
+          </div>
+          <ul class="public-registration-names" id="publicRegistrationNames" aria-label="Registered children's names" aria-busy="true">
+            <li class="roster-skeleton" aria-hidden="true"><span></span></li>
+            <li class="roster-skeleton" aria-hidden="true"><span></span></li>
+            <li class="roster-skeleton" aria-hidden="true"><span></span></li>
+            <li class="roster-skeleton" aria-hidden="true"><span></span></li>
           </ul>
           <p class="public-roster-status" id="publicRegistrationStatus" role="status" aria-live="polite"></p>
         </div>
@@ -69,6 +75,7 @@
     <section class="register-section" id="register"><div class="register-intro"><p class="eyebrow">THE FUN STARTS HERE</p><h2>Count your little<br><em>Santa in.</em></h2><p>Register by <strong>25 December 2026</strong> for the Secret Santa gift exchange.</p><div class="registration-steps"><h3>Before you register</h3><ol><li>Fill in one form for each child aged 12 or younger.</li><li>Use a parent or guardian’s WhatsApp number so we can reach you.</li><li>Bring one wrapped, child-friendly gift worth at least ₹200 on event day.</li></ol></div><div class="privacy-note"><span>✦</span><p>Your details help the Cultural Team organise the children’s activities and contact you about the gift exchange.</p></div></div><form class="registration-form" id="registrationForm"><div class="form-top"><span>SECRET SANTA REGISTRATION</span><span>✳</span></div><label for="childName">Child’s full name <b>*</b></label><input id="childName" name="childName" autocomplete="name" placeholder="e.g. Hetanshri Abhishek Sawant" required maxlength="100"><div class="form-row child-location-row"><div><label for="age">Age <b>*</b></label><select id="age" name="age" required><option value="" disabled selected>Select age</option><option>1</option><option>2</option><option>3</option><option>4</option><option>5</option><option>6</option><option>7</option><option>8</option><option>9</option><option>10</option><option>11</option><option>12</option></select></div><div class="wing-flat-fields"><div><label for="wing">Wing <b>*</b></label><input id="wing" name="wing" placeholder="e.g. A" required maxlength="1" pattern="[A-Za-z]" title="Enter one letter, A to Z" autocapitalize="characters"></div><div><label for="flatNumber">Flat number <b>*</b></label><input id="flatNumber" name="flatNumber" placeholder="e.g. 1101" required maxlength="4" pattern="[0-9]{4}" inputmode="numeric" title="Enter a 4-digit flat number"></div></div></div><label for="whatsapp">Parent or guardian WhatsApp <b>*</b></label><div class="phone-field"><span>+91</span><input id="whatsapp" name="whatsapp" type="tel" inputmode="numeric" autocomplete="tel-national" placeholder="10-digit mobile number" pattern="[6-9][0-9]{9}" title="Enter a valid 10-digit Indian mobile number" required maxlength="10"></div><p class="form-hint">We’ll contact you about the gift exchange if needed.</p><label class="consent"><input type="checkbox" required><span>I confirm my child is 12 or younger and will bring one wrapped gift worth at least ₹200.</span></label><button class="button button-green" type="submit">Register for Secret Santa <span>↗</span></button><p class="form-foot">Registration closes 25 December 2026 · Limited to children up to age 12</p><p class="form-success" id="formSuccess" role="status" aria-live="polite"></p></form></section>
     <section class="closing"><span class="closing-star">✳</span><p>Let’s come together to spread happiness, share smiles<br>and create wonderful Christmas memories.</p><h2>Let’s make this Christmas<br><em>magical for our little ones.</em></h2><div class="closing-flakes">✦　✧　✦</div></section>
   </main>
+  <a class="sticky-register-cta" href="#register"><span>Register now</span><span aria-hidden="true">↗</span></a>
   <dialog class="registration-dialog" id="registrationDialog" aria-labelledby="registrationDialogTitle" aria-describedby="registrationDialogMessage">
     <div class="registration-dialog-art" id="registrationDialogArt" aria-hidden="true">
       <span class="dialog-spark dialog-spark-one">✦</span>
