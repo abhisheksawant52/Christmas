@@ -898,13 +898,13 @@ body{font-family:var(--sans);font-size:16px;line-height:1.7}
 .hero-copy>:is(.eyebrow,h1,.hero-lead,.hero-text,.hero-actions,.hero-registration-meta,.host-line){
   animation:hero-content-enter .55s cubic-bezier(.2,.7,.2,1) both;
 }
-.hero-copy>.eyebrow{animation-delay:.04s}
-.hero-copy>:nth-child(2){animation-delay:.12s}
-.hero-copy>.hero-lead{animation-delay:.2s}
-.hero-copy>.hero-text{animation-delay:.28s}
-.hero-copy>.hero-actions{animation-delay:.36s}
-.hero-copy>.hero-registration-meta{animation-delay:.44s}
-.hero-copy>.host-line{animation-delay:.52s}
+.hero-copy>.host-line{animation-delay:.04s}
+.hero-copy>.eyebrow{animation-delay:.12s}
+.hero-copy>h1{animation-delay:.2s}
+.hero-copy>.hero-lead{animation-delay:.28s}
+.hero-copy>.hero-text{animation-delay:.36s}
+.hero-copy>.hero-actions{animation-delay:.44s}
+.hero-copy>.hero-registration-meta{animation-delay:.52s}
 @keyframes hero-content-enter{
   from{opacity:0;transform:translateY(14px)}
   to{opacity:1;transform:translateY(0)}
@@ -1270,7 +1270,12 @@ body{font-family:var(--sans);font-size:16px;line-height:1.7}
 }
 @media(max-width:760px){
   .host-line{font-size:9px}
+  .host-copy .host-kicker{font-size:9px}
   .host-line strong{font-size:11px}
+}
+.hero-copy>.host-line{margin:0 0 22px}
+@media(max-width:760px){
+  .hero-copy>.host-line{margin-bottom:16px}
 }
 .mobile-section-shortcuts{display:none}
 .event-strip>.event-actions{
