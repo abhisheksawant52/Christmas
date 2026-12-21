@@ -171,6 +171,56 @@ body{background:#0b120d;color:#f5f3ec;overflow-x:hidden}
 @media(max-width:760px){.snowfall{opacity:.12}.hero{background:radial-gradient(ellipse at 75% 42%,rgba(224,117,77,.25),transparent 48%),linear-gradient(145deg,rgba(116,42,40,.94),rgba(141,57,50,.91) 58%,rgba(101,37,34,.96))}}
 @media(max-width:760px){.hero{isolation:isolate;z-index:0}.ticker,.event-strip{position:relative;z-index:1}.hero-bottom{display:none}.hero-art{position:relative;z-index:0;flex:none;overflow:hidden}.hero-art .santa-figure{z-index:1}.hero-stamp,.art-ring,.art-caption{z-index:2}}
 
+/* Larger, more legible event typography */
+:root{--display:'Oswald',Impact,sans-serif;--sans:'Manrope',Arial,sans-serif}
+body{font-family:var(--sans);font-size:16px;line-height:1.7}
+.topline{font-size:11px;letter-spacing:.13em;font-weight:800}
+.home-topbar{height:88px}
+.home-topbar .brand{font-size:27px;letter-spacing:.035em}
+.home-topbar .brand-mark{width:45px;height:45px;font-size:22px}
+.brand-copy small{font-size:8px;letter-spacing:.14em}
+.nav-links{gap:30px;font-size:14px;font-weight:600}
+.nav-admin{font-size:12px;padding:12px 16px}
+.home-topbar .nav-cta{font-size:12px;padding:13px 17px}
+.hero{min-height:730px}
+.eyebrow{font-size:11px;letter-spacing:.15em}
+.hero h1{font-size:clamp(100px,10vw,164px);line-height:.79;letter-spacing:-.045em}
+.hero-lead{font-size:clamp(21px,1.7vw,26px)}
+.hero-text{font-size:16px;line-height:1.8;max-width:490px}
+.button-gold{min-height:58px;padding:0 24px;font-size:13px}
+.hero-secondary{font-size:13px}
+.host-line{font-size:10px}.host-line strong{font-size:12px}
+.event-strip{padding:29px 36px}
+.event-strip small{font-size:10px;letter-spacing:.14em}
+.event-strip strong{font-size:16px!important}.event-strip p span{font-size:12px}
+.section-heading h2,.secret-copy h2,.register-intro h2{font-size:clamp(72px,7.5vw,112px)}
+.eyebrow.dark,.card-index{font-size:10px;letter-spacing:.15em}
+.section-subtitle{font-size:15px;line-height:1.8}
+.activity-card{min-height:330px;padding:30px 34px}
+.activity-card h3{font-size:38px}.activity-card p{font-size:14px;line-height:1.8}
+.card-tag{font-size:9px;letter-spacing:.14em}
+.secret-intro{font-size:15px}.rules li p{font-size:14px;line-height:1.8}.rules li>span{font-size:11px}
+.dress-code h2{font-size:36px}.dress-code p:last-child{font-size:14px}
+.register-intro>p:not(.eyebrow){font-size:15px;line-height:1.8}
+.registration-steps h3{font-size:27px}.registration-steps ol{font-size:13px;line-height:1.85}
+.privacy-note p{font-size:12px;line-height:1.8}
+.registration-form label:not(.consent){font-size:13px}
+.registration-form input:not([type=checkbox]),.registration-form select{height:54px;font-size:14px}
+.form-hint{font-size:12px}.consent{font-size:12px;line-height:1.7}.form-foot{font-size:10px}.form-success{font-size:13px}
+.closing>p{font-size:15px}.closing h2{font-size:clamp(43px,4.5vw,58px)}
+footer{font-size:11px}
+@media(max-width:1000px){.home-topbar .brand{font-size:23px}.nav-links{gap:18px;font-size:12px}.home-topbar .nav-cta{font-size:11px}.hero h1{font-size:clamp(86px,10.5vw,132px)}}
+@media(max-width:760px){
+  .topline{font-size:8px;letter-spacing:.08em}
+  .home-topbar{height:72px;padding:0 17px}.home-topbar .brand{font-size:21px}.home-topbar .brand-mark{width:37px;height:37px;font-size:19px}.brand-copy small{font-size:7px}.home-topbar .nav-admin{font-size:11px;min-height:38px;padding:8px 11px}
+  .hero{min-height:0;padding:48px 21px 44px}.eyebrow{font-size:9px;letter-spacing:.11em}.hero h1{font-size:clamp(78px,18vw,112px);line-height:.78;margin:24px 0 21px}.hero-lead{font-size:19px}.hero-text{font-size:13px;line-height:1.75}.button-gold{min-height:49px;padding:0 17px;font-size:11px}.hero-secondary{font-size:11px}.host-line{font-size:8px}.host-line strong{font-size:10px}
+  .event-strip{padding:14px 18px}.event-strip small{font-size:9px}.event-strip strong{font-size:13px!important}.event-strip p span{font-size:10px}
+  .section-heading h2,.secret-copy h2,.register-intro h2{font-size:clamp(58px,13vw,78px)}.section-subtitle{font-size:12px}.activity-card h3{font-size:32px}.activity-card p{font-size:12px}.card-index{font-size:8px}.card-tag{font-size:8px}
+  .secret-intro{font-size:12px}.rules li p{font-size:11px}.dress-code h2{font-size:27px}.dress-code p:last-child{font-size:11px}
+  .register-intro>p:not(.eyebrow){font-size:12px}.registration-steps h3{font-size:24px}.registration-steps ol{font-size:11px}.privacy-note p{font-size:10px}
+  .registration-form label:not(.consent){font-size:11px}.registration-form input:not([type=checkbox]),.registration-form select{height:47px;font-size:13px}.form-hint{font-size:10px}.consent{font-size:10px}.form-foot{font-size:9px}.closing>p{font-size:12px}.closing h2{font-size:clamp(34px,8vw,43px)}
+}
+
 /* Christmas red palette */
 :root{--forest:#762d2b;--deep:#4b1c20;--green:#8f302c;--red:#a83c35;--gold:#edc982;--cream:#faf5ef;--ink:#382321;--mint:#f0dfd8}
 .topbar,footer{background:var(--deep)}
