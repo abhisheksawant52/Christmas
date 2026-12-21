@@ -1,0 +1,40 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 240 240" fill="none">
+  <defs>
+    <linearGradient id="redFront" x1="52" y1="126" x2="123" y2="207" gradientUnits="userSpaceOnUse">
+      <stop stop-color="#f16a57"/>
+      <stop offset=".55" stop-color="#c9303c"/>
+      <stop offset="1" stop-color="#782233"/>
+    </linearGradient>
+    <linearGradient id="redSide" x1="123" y1="126" x2="194" y2="207" gradientUnits="userSpaceOnUse">
+      <stop stop-color="#d94343"/>
+      <stop offset="1" stop-color="#671e30"/>
+    </linearGradient>
+    <linearGradient id="goldTop" x1="81" y1="79" x2="159" y2="121" gradientUnits="userSpaceOnUse">
+      <stop stop-color="#fff0b0"/>
+      <stop offset=".55" stop-color="#e7b750"/>
+      <stop offset="1" stop-color="#a96c2c"/>
+    </linearGradient>
+    <linearGradient id="goldRibbon" x1="112" y1="84" x2="130" y2="209" gradientUnits="userSpaceOnUse">
+      <stop stop-color="#fff1bc"/>
+      <stop offset=".45" stop-color="#f4cc70"/>
+      <stop offset="1" stop-color="#b77b35"/>
+    </linearGradient>
+    <filter id="shadow" x="22" y="24" width="196" height="202" color-interpolation-filters="sRGB" filterUnits="userSpaceOnUse">
+      <feDropShadow dx="0" dy="13" stdDeviation="9" flood-color="#39201d" flood-opacity=".28"/>
+    </filter>
+  </defs>
+  <ellipse cx="121" cy="210" rx="76" ry="15" fill="#51332b" fill-opacity=".16"/>
+  <g filter="url(#shadow)">
+    <path d="m47 108 75-38 72 38-73 38-74-38Z" fill="url(#goldTop)" stroke="#9e652e" stroke-linejoin="round" stroke-width="5"/>
+    <path d="m47 108 74 38v61l-74-39v-60Z" fill="#f2cb72" stroke="#99612d" stroke-linejoin="round" stroke-width="5"/>
+    <path d="m121 146 73-38v60l-73 39v-61Z" fill="#d9a64c" stroke="#85512a" stroke-linejoin="round" stroke-width="5"/>
+    <path d="m105 78 17-9 16 9v128l-17 9-16-9V78Z" fill="url(#goldRibbon)" stroke="#a56d30" stroke-width="3"/>
+    <path d="m47 108 74 38 73-38" stroke="#fff1c4" stroke-linecap="round" stroke-opacity=".72" stroke-width="5"/>
+    <path d="M103 75c-33-28-39 9-1 14 2-4 3-9 1-14Zm37 0c33-28 39 9 1 14-2-4-3-9-1-14Z" fill="#d93c43" stroke="#872638" stroke-linejoin="round" stroke-width="4"/>
+    <path d="M120 85v17" stroke="#ffd889" stroke-linecap="round" stroke-width="6"/>
+    <path d="M121 153v43" stroke="#fff4cc" stroke-linecap="round" stroke-opacity=".6" stroke-width="5"/>
+    <path d="m59 119 48 25m-48-14 40 21m64-28-31 16" stroke="#fff3c9" stroke-linecap="round" stroke-opacity=".38" stroke-width="3"/>
+    <circle cx="169" cy="70" r="5" fill="#fff0b2"/>
+    <path d="M177 83h13m-6-7v14" stroke="#e8c277" stroke-linecap="round" stroke-width="3"/>
+  </g>
+</svg>
