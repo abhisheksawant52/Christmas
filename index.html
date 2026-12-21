@@ -23,7 +23,19 @@
         <p class="hero-lead">Let's celebrate the magic of Christmas together!</p>
         <p class="hero-text">An evening of little surprises, happy games and lovely memories for the whole family.</p>
         <div class="hero-actions"><a class="button button-gold" href="#register">Register your child <span>↗</span></a><a class="hero-secondary" href="#event-details">See event details <span>↓</span></a></div>
-        <p class="hero-registration-deadline"><strong>Last date to register:</strong> 25 December 2026</p>
+        <div class="hero-registration-meta">
+          <p class="hero-registration-deadline"><strong>Last date to register:</strong> 25 December 2026</p>
+          <div class="hero-countdown" id="heroCountdown" aria-label="Time remaining to register">
+            <span class="hero-countdown-title">Time left</span>
+            <div class="hero-countdown-units" aria-hidden="true">
+              <span><b id="countdownDays">--</b><small>d</small></span>
+              <span><b id="countdownHours">--</b><small>h</small></span>
+              <span><b id="countdownMinutes">--</b><small>m</small></span>
+              <span><b id="countdownSeconds">--</b><small>s</small></span>
+            </div>
+            <span class="screen-reader-only" id="countdownMessage" role="status" aria-live="polite"></span>
+          </div>
+        </div>
         <div class="host-line"><span class="host-icon" aria-hidden="true">&#x272A;</span><span class="host-copy"><span class="host-kicker">AN INITIATIVE BY</span><strong>Godrej Nest Cultural Team</strong></span></div>
       </div>
       <div class="hero-art" aria-label="Santa Claus celebrating with children and Christmas gifts"><div class="stadium-glow"></div><div class="orbit orbit-one"></div><div class="orbit orbit-two"></div><div class="hero-stamp"><span>GODREJ NEST</span><strong>27</strong><small>DEC · 2026</small></div><div class="tree-star">✦</div><span class="ornament ornament-a">✦</span><span class="ornament ornament-b">●</span><span class="ornament ornament-c">✧</span><div class="gift gift-a">✦</div><div class="gift gift-b">✧</div><img class="hero-3d-cast" src="christmas-3d-cast.png" alt="A joyful 3D-style Santa Claus with two children holding Christmas gifts"><div class="art-caption">A LITTLE HOLIDAY MAGIC<br>AT GODREJ NEST</div><div class="art-ring">JOY<br>·<br>2026</div></div>
@@ -32,24 +44,16 @@
     </section>
     <section class="public-registration" id="registration-status" aria-labelledby="registrationStatusTitle">
       <div class="public-registration-inner">
-        <div class="registration-countdown-panel">
-          <p class="eyebrow dark">THE COUNTDOWN IS ON</p>
-          <h2 id="registrationStatusTitle">Last day to register</h2>
-          <p class="countdown-deadline">Registration closes 25 December 2026</p>
-          <div class="registration-countdown" aria-label="Time remaining to register">
-            <div class="countdown-unit"><span id="countdownDays">--</span><small>Days</small></div>
-            <div class="countdown-unit"><span id="countdownHours">--</span><small>Hours</small></div>
-            <div class="countdown-unit"><span id="countdownMinutes">--</span><small>Minutes</small></div>
-            <div class="countdown-unit"><span id="countdownSeconds">--</span><small>Seconds</small></div>
-          </div>
-          <p class="countdown-message" id="countdownMessage" role="status" aria-live="polite"></p>
-        </div>
         <div class="public-roster-panel">
           <div class="public-roster-heading">
-            <p class="eyebrow dark">OUR LITTLE SANTAS</p>
+            <div>
+              <p class="eyebrow dark">OUR LITTLE SANTAS</p>
+              <h2 id="registrationStatusTitle">Children registered</h2>
+              <p class="public-roster-caption">Names of children registered for the event</p>
+            </div>
             <p class="public-registration-count"><strong id="publicRegistrationCount">—</strong><span id="publicRegistrationCountLabel">children registered</span></p>
-            <p class="public-roster-caption">Names of children registered for the event</p>
           </div>
+          <input class="public-registration-search" id="publicRegistrationSearch" type="search" placeholder="Search children by name" aria-label="Search registered children by name" autocomplete="off">
           <ul class="public-registration-names" id="publicRegistrationNames" aria-label="Registered children's names">
             <li>Loading names…</li>
           </ul>

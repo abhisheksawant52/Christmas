@@ -41,6 +41,8 @@ const publicRegistrationNames = document.getElementById('publicRegistrationNames
 const publicRegistrationCount = document.getElementById('publicRegistrationCount');
 const publicRegistrationCountLabel = document.getElementById('publicRegistrationCountLabel');
 const publicRegistrationStatus = document.getElementById('publicRegistrationStatus');
+const publicRegistrationSearch = document.getElementById('publicRegistrationSearch');
+const heroCountdown = document.getElementById('heroCountdown');
 const countdownElements = {
   days: document.getElementById('countdownDays'),
   hours: document.getElementById('countdownHours'),
@@ -50,12 +52,14 @@ const countdownElements = {
 const countdownMessage = document.getElementById('countdownMessage');
 const registrationDeadline = Date.parse('2026-12-26T00:00:00+05:30');
 let lastDisplayedNames = null;
+let registeredNames = [];
 
 function updateRegistrationCountdown() {
   const remaining = registrationDeadline - Date.now();
   if (remaining <= 0) {
     Object.values(countdownElements).forEach(element => { element.textContent = '00'; });
     countdownMessage.textContent = 'Registration has closed.';
+    heroCountdown.setAttribute('aria-label', 'Registration has closed.');
     return;
   }
 
@@ -69,12 +73,33 @@ function updateRegistrationCountdown() {
   for (const [unit, value] of Object.entries(units)) {
     countdownElements[unit].textContent = String(value).padStart(2, '0');
   }
-  countdownMessage.textContent = 'There’s still time to join the celebration!';
+  heroCountdown.setAttribute('aria-label', `Time remaining to register: ${units.days} days, ${units.hours} hours, ${units.minutes} minutes, ${units.seconds} seconds.`);
+}
+
+function renderRegistrationNames() {
+  const searchTerm = publicRegistrationSearch.value.trim().toLowerCase();
+  const visibleNames = registeredNames.filter(name => name.toLowerCase().includes(searchTerm));
+  publicRegistrationNames.replaceChildren();
+
+  if (visibleNames.length === 0) {
+    const emptyItem = document.createElement('li');
+    emptyItem.textContent = registeredNames.length === 0 ? 'No registrations yet.' : 'No names match your search.';
+    publicRegistrationNames.append(emptyItem);
+    return;
+  }
+
+  visibleNames.forEach((name, index) => {
+    const item = document.createElement('li');
+    item.textContent = name;
+    item.style.setProperty('--roster-index', String(Math.min(index, 12)));
+    publicRegistrationNames.append(item);
+  });
 }
 
 function renderPublicRegistrations(names) {
   if (JSON.stringify(names) === lastDisplayedNames) return;
   lastDisplayedNames = JSON.stringify(names);
+  registeredNames = names;
 
   const previousCount = publicRegistrationCount.textContent;
   publicRegistrationCount.textContent = names.length.toLocaleString('en-IN');
@@ -85,21 +110,7 @@ function renderPublicRegistrations(names) {
       { duration: 500, easing: 'cubic-bezier(.2,.75,.25,1)' }
     );
   }
-
-  publicRegistrationNames.replaceChildren();
-  if (names.length === 0) {
-    const emptyItem = document.createElement('li');
-    emptyItem.textContent = 'No registrations yet.';
-    publicRegistrationNames.append(emptyItem);
-    return;
-  }
-
-  names.forEach((name, index) => {
-    const item = document.createElement('li');
-    item.textContent = name;
-    item.style.setProperty('--roster-index', String(Math.min(index, 12)));
-    publicRegistrationNames.append(item);
-  });
+  renderRegistrationNames();
 }
 
 async function loadPublicRegistrations() {
@@ -123,6 +134,7 @@ async function loadPublicRegistrations() {
   }
 }
 
+publicRegistrationSearch.addEventListener('input', renderRegistrationNames);
 updateRegistrationCountdown();
 window.setInterval(updateRegistrationCountdown, 1000);
 loadPublicRegistrations();
