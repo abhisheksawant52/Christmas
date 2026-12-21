@@ -1268,3 +1268,7 @@ body{font-family:var(--sans);font-size:16px;line-height:1.7}
 @media(prefers-reduced-motion:reduce){
   .host-copy .host-kicker,.host-copy strong,.host-icon{animation:none}
 }
+@media(max-width:760px){
+  .host-line{font-size:9px}
+  .host-line strong{font-size:11px}
+}
