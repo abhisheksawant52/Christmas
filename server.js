@@ -13,7 +13,7 @@ const routes = {
   'POST /api/admin/registrations': require('./api/admin/registrations'),
   'PATCH /api/admin/registrations': require('./api/admin/registrations')
 };
-const publicFiles = new Set(['index.html', 'admin.html', 'styles.css', 'admin.css', 'script.js', 'admin.js', 'christmas-santa.png']);
+const publicFiles = new Set(['index.html', 'admin.html', 'styles.css', 'admin.css', 'script.js', 'admin.js', 'christmas-santa.png', 'christmas-3d-cast.png', 'christmas-3d-sweets.png']);
 const mime = { '.html': 'text/html; charset=utf-8', '.css': 'text/css; charset=utf-8', '.js': 'text/javascript; charset=utf-8', '.png': 'image/png' };
 
 function readJson(req) {

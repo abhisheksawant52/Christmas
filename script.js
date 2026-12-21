@@ -68,10 +68,10 @@ function updateCountdownUnit(unit, value) {
   if (!reduceMotion) {
     element.animate(
       [
-        { transform: 'translateY(2px) scale(.94)', opacity: 0.65 },
-        { transform: 'translateY(0) scale(1)', opacity: 1 }
+        { transform: 'perspective(220px) rotateX(-76deg) translateY(3px)', opacity: 0.45 },
+        { transform: 'perspective(220px) rotateX(0) translateY(0)', opacity: 1 }
       ],
-      { duration: 260, easing: 'ease-out' }
+      { duration: 360, easing: 'cubic-bezier(.2,.75,.25,1)' }
     );
   }
 }
@@ -271,6 +271,23 @@ if (snowCanvas && snowContext && !reduceMotion) {
   resizeSnow();
   window.addEventListener('resize', resizeSnow, { passive: true });
   drawSnow();
+}
+
+const parallaxOrnaments = document.querySelectorAll('.hero-art .ornament[data-parallax]');
+if (parallaxOrnaments.length > 0 && !reduceMotion) {
+  let parallaxFrame = 0;
+  const updateOrnamentParallax = () => {
+    const scrollOffset = Math.min(window.scrollY, 1600);
+    parallaxOrnaments.forEach(ornament => {
+      const depth = Number(ornament.dataset.parallax);
+      ornament.style.setProperty('--ornament-scroll-y', `${scrollOffset * depth}px`);
+    });
+    parallaxFrame = 0;
+  };
+  window.addEventListener('scroll', () => {
+    if (parallaxFrame === 0) parallaxFrame = window.requestAnimationFrame(updateOrnamentParallax);
+  }, { passive: true });
+  updateOrnamentParallax();
 }
 
 form.addEventListener('submit', event => {
