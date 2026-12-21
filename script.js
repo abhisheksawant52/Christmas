@@ -216,6 +216,62 @@ window.setInterval(updateRegistrationCountdown, 1000);
 loadPublicRegistrations();
 window.setInterval(loadPublicRegistrations, 30000);
 
+const eventDetailsSection = document.getElementById('event-details');
+const eventCopyButton = document.getElementById('copyEventDetails');
+const eventCopyStatus = document.getElementById('eventCopyStatus');
+const eventShareLink = document.getElementById('shareEvent');
+const eventDetailLines = Array.from(eventDetailsSection.querySelectorAll(':scope > div:not(.event-actions)'), item => {
+  const label = item.querySelector('small').textContent.trim();
+  const values = Array.from(item.querySelectorAll('p strong, p span'), value => value.textContent.trim()).join(' ');
+  return `${label}: ${values}`;
+});
+const eventPageUrl = new URL(window.location.href);
+eventPageUrl.hash = '';
+const eventShareText = [
+  'Join us for the Godrej Nest Christmas Celebration!',
+  ...eventDetailLines,
+  'Secret Santa and Treasure Hunt',
+  'Register by 25 December 2026.',
+  eventPageUrl.toString()
+].join('\n');
+eventShareLink.href = `https://wa.me/?text=${encodeURIComponent(eventShareText)}`;
+
+function copyTextWithFallback(text) {
+  const copyField = document.createElement('textarea');
+  copyField.value = text;
+  copyField.setAttribute('readonly', '');
+  copyField.style.position = 'fixed';
+  copyField.style.opacity = '0';
+  document.body.append(copyField);
+  copyField.select();
+  let copied = false;
+  try {
+    copied = document.execCommand('copy');
+  } catch {
+    copied = false;
+  } finally {
+    copyField.remove();
+  }
+  return copied;
+}
+
+eventCopyButton.addEventListener('click', async () => {
+  let copied = false;
+  if (navigator.clipboard && window.isSecureContext) {
+    try {
+      await navigator.clipboard.writeText(eventShareText);
+      copied = true;
+    } catch {
+      copied = copyTextWithFallback(eventShareText);
+    }
+  } else {
+    copied = copyTextWithFallback(eventShareText);
+  }
+  eventCopyStatus.textContent = copied
+    ? 'Event details copied. Paste them into a message to share.'
+    : 'Could not copy the details. Please try again or share on WhatsApp.';
+});
+
 form.addEventListener('invalid', event => {
   const field = event.target;
   if (!(field instanceof HTMLInputElement) && !(field instanceof HTMLSelectElement)) return;

@@ -1272,3 +1272,76 @@ body{font-family:var(--sans);font-size:16px;line-height:1.7}
   .host-line{font-size:9px}
   .host-line strong{font-size:11px}
 }
+.mobile-section-shortcuts{display:none}
+.event-strip>.event-actions{
+  grid-column:1/-1;
+  display:flex;
+  align-items:center;
+  gap:10px;
+  flex-wrap:wrap;
+  padding:16px 25px 0;
+  border:0;
+  border-top:1px solid #ffffff20;
+}
+.event-action-button{
+  display:inline-flex;
+  align-items:center;
+  justify-content:center;
+  gap:9px;
+  min-height:42px;
+  padding:0 15px;
+  border:1px solid #efc77970;
+  border-radius:4px;
+  background:#efc77912;
+  color:inherit;
+  font:700 11px/1.2 var(--sans);
+  text-decoration:none;
+  cursor:pointer;
+  transition:background .2s ease,transform .2s ease;
+}
+.event-share-button{background:#26764b;border-color:#55a977;color:#fff}
+.event-action-button:hover{transform:translateY(-1px);background:#efc77924}
+.event-share-button:hover{background:#1d603d}
+.event-action-button:focus-visible,.mobile-section-shortcuts a:focus-visible{
+  outline:2px solid #ffe6a8;
+  outline-offset:3px;
+}
+.event-action-button span{color:#ffe7a4;font-size:15px}
+.event-copy-status{flex-basis:100%;min-height:1.5em;color:#47594b;font-size:11px}
+@media(max-width:760px){
+  .mobile-section-shortcuts{
+    position:sticky;
+    top:0;
+    z-index:9;
+    display:flex;
+    gap:8px;
+    overflow-x:auto;
+    padding:8px 16px;
+    border-bottom:1px solid #ffffff20;
+    background:#09140e;
+    scrollbar-width:none;
+  }
+  .mobile-section-shortcuts::-webkit-scrollbar{display:none}
+  .mobile-section-shortcuts a{
+    display:inline-flex;
+    align-items:center;
+    justify-content:center;
+    min-height:38px;
+    padding:0 13px;
+    border:1px solid #efc77955;
+    border-radius:20px;
+    color:#f3e7c7;
+    font-size:11px;
+    font-weight:700;
+    text-decoration:none;
+    white-space:nowrap;
+  }
+  .event-strip>.event-actions{gap:8px;padding:13px 0 0}
+  .event-action-button{min-height:44px;padding:0 12px;font-size:10px}
+  .event-copy-status{font-size:10px}
+  #activities,#gift-guide,#register{scroll-margin-top:58px}
+}
+@media(prefers-reduced-motion:reduce){
+  .event-action-button{transition:none}
+  .event-action-button:hover{transform:none}
+}
