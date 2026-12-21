@@ -49,7 +49,17 @@ loginForm.addEventListener('submit', async event => {
 document.getElementById('refreshButton').addEventListener('click', async () => {
   try { await loadRegistrations(); } catch { document.getElementById('lastUpdated').textContent = 'Could not refresh. Try again.'; }
 });
-document.getElementById('printButton').addEventListener('click', () => window.print());
+document.getElementById('printButton').addEventListener('click', () => {
+  const now = new Date();
+  document.getElementById('printCount').textContent = `${registrations.length} ${registrations.length === 1 ? 'child' : 'children'} registered`;
+  document.getElementById('printPrepared').textContent = new Intl.DateTimeFormat('en-IN', {
+    day: '2-digit', month: 'short', year: 'numeric', hour: 'numeric', minute: '2-digit'
+  }).format(now);
+  const originalTitle = document.title;
+  document.title = 'Godrej-Nest-Christmas-2026-Kids-List';
+  window.addEventListener('afterprint', () => { document.title = originalTitle; }, { once: true });
+  window.print();
+});
 document.getElementById('csvButton').addEventListener('click', () => {
   const columns = ['Child full name', 'Age', 'Wing and flat', 'Parent or guardian WhatsApp', 'Registered at'];
   const escapeCsv = value => `"${String(value ?? '').replaceAll('"', '""')}"`;
