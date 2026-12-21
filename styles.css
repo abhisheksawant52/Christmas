@@ -167,6 +167,8 @@ body{background:#0b120d;color:#f5f3ec;overflow-x:hidden}
   .closing{padding:57px 15px}.closing h2{font-size:clamp(31px,8vw,40px)}footer{padding:20px 6%;gap:13px;flex-wrap:wrap}
 }
 @media(max-width:380px){.home-topbar{padding:0 12px}.brand-copy{font-size:17px}.home-topbar .nav-admin{padding:6px 7px}.hero{padding-left:17px;padding-right:17px}.hero h1{font-size:74px}.hero-actions{gap:12px}.hero-secondary{font-size:8px}.hero-bottom{left:17px;right:17px}}
+.hero{background:radial-gradient(ellipse at 75% 48%,rgba(224,117,77,.29),transparent 43%),linear-gradient(120deg,rgba(116,42,40,.96),rgba(141,57,50,.94) 58%,rgba(101,37,34,.97))}
+@media(max-width:760px){.snowfall{opacity:.12}.hero{background:radial-gradient(ellipse at 75% 42%,rgba(224,117,77,.25),transparent 48%),linear-gradient(145deg,rgba(116,42,40,.94),rgba(141,57,50,.91) 58%,rgba(101,37,34,.96))}}
 
 /* Christmas red palette */
 :root{--forest:#762d2b;--deep:#4b1c20;--green:#8f302c;--red:#a83c35;--gold:#edc982;--cream:#faf5ef;--ink:#382321;--mint:#f0dfd8}
