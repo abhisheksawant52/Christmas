@@ -1,0 +1,74 @@
+const loginForm = document.getElementById('loginForm');
+const dashboard = document.getElementById('dashboard');
+const rows = document.getElementById('registrationRows');
+const count = document.getElementById('registrationCount');
+const empty = document.getElementById('emptyState');
+const loginMessage = document.getElementById('loginMessage');
+let registrations = [];
+
+async function loadRegistrations() {
+  const response = await fetch('/api/admin/registrations');
+  if (response.status === 401) { dashboard.hidden = true; loginForm.hidden = false; return false; }
+  if (!response.ok) throw new Error('Could not load registrations. Please refresh.');
+  const result = await response.json();
+  registrations = result.registrations;
+  renderRows();
+  return true;
+}
+function cell(row, value) {
+  const td = document.createElement('td');
+  td.textContent = value;
+  row.append(td);
+}
+function renderRows() {
+  rows.replaceChildren();
+  registrations.forEach((item, index) => {
+    const row = document.createElement('tr');
+    cell(row, String(index + 1).padStart(2, '0'));
+    cell(row, item.childName);
+    cell(row, String(item.age));
+    cell(row, item.wingFlat);
+    cell(row, `+91 ${item.whatsapp}`);
+    cell(row, new Intl.DateTimeFormat('en-IN', { day: '2-digit', month: 'short', year: 'numeric', hour: 'numeric', minute: '2-digit' }).format(new Date(item.registeredAt)));
+    rows.append(row);
+  });
+  count.textContent = `${registrations.length} ${registrations.length === 1 ? 'child' : 'children'} registered`;
+  empty.hidden = registrations.length > 0;
+  document.getElementById('lastUpdated').textContent = `Updated ${new Intl.DateTimeFormat('en-IN', { hour: 'numeric', minute: '2-digit', second: '2-digit' }).format(new Date())}`;
+}
+loginForm.addEventListener('submit', async event => {
+  event.preventDefault();
+  loginMessage.textContent = '';
+  const response = await fetch('/api/admin/login', { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify({ password: document.getElementById('adminPassword').value }) });
+  const result = await response.json();
+  if (!response.ok) { loginMessage.textContent = result.error || 'Sign in failed.'; return; }
+  loginForm.hidden = true;
+  dashboard.hidden = false;
+  try { await loadRegistrations(); } catch (error) { loginMessage.textContent = error.message; }
+});
+document.getElementById('refreshButton').addEventListener('click', async () => {
+  try { await loadRegistrations(); } catch { document.getElementById('lastUpdated').textContent = 'Could not refresh. Try again.'; }
+});
+document.getElementById('printButton').addEventListener('click', () => window.print());
+document.getElementById('csvButton').addEventListener('click', () => {
+  const columns = ['Child full name', 'Age', 'Wing and flat', 'Parent or guardian WhatsApp', 'Registered at'];
+  const escapeCsv = value => `"${String(value ?? '').replaceAll('"', '""')}"`;
+  const csv = [columns, ...registrations.map(item => [item.childName, item.age, item.wingFlat, item.whatsapp, item.registeredAt])]
+    .map(row => row.map(escapeCsv).join(',')).join('\r\n');
+  const blob = new Blob(['\ufeff', csv], { type: 'text/csv;charset=utf-8' });
+  const url = URL.createObjectURL(blob);
+  const link = document.createElement('a');
+  link.href = url;
+  link.download = 'godrej-nest-secret-santa-registrations.csv';
+  link.click();
+  URL.revokeObjectURL(url);
+});
+document.getElementById('logoutButton').addEventListener('click', async () => {
+  await fetch('/api/admin/logout', { method: 'POST' });
+  registrations = [];
+  dashboard.hidden = true;
+  loginForm.hidden = false;
+  document.getElementById('adminPassword').value = '';
+});
+loadRegistrations().then(isSignedIn => { if (isSignedIn) dashboard.hidden = false; }).catch(() => { loginForm.hidden = false; loginMessage.textContent = 'Could not connect to the database. Refresh and try again.'; });
+setInterval(() => { if (!dashboard.hidden) loadRegistrations().catch(() => {}); }, 30000);

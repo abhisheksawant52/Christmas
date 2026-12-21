@@ -1,6 +1,5 @@
 const form = document.getElementById('registrationForm');
 const success = document.getElementById('formSuccess');
-const storageKey = 'godrejNestChristmasRegistrations2026';
 
 // Soft, low density snowfall adds a little movement without blocking clicks.
 const snowCanvas = document.querySelector('.snowfall');
@@ -45,43 +44,6 @@ if (snowCanvas && snowContext && !reduceMotion) {
   drawSnow();
 }
 
-function getRegistrations() {
-  try {
-    const records = JSON.parse(localStorage.getItem(storageKey) || '[]');
-    return Array.isArray(records) ? records : [];
-  } catch {
-    return [];
-  }
-}
-
-function showExportButton() {
-  let button = document.getElementById('exportRegistrations');
-  if (button) return;
-  button = document.createElement('button');
-  button.id = 'exportRegistrations';
-  button.className = 'export-button';
-  button.type = 'button';
-  button.textContent = 'Download registrations CSV';
-  button.addEventListener('click', exportRegistrations);
-  success.after(button);
-}
-
-function exportRegistrations() {
-  const rows = getRegistrations();
-  if (!rows.length) return;
-  const columns = ['Child full name', 'Age', 'Wing and flat', 'Mother WhatsApp', 'Registered at'];
-  const values = rows.map(row => [row.childName, row.age, row.wingFlat, row.whatsapp, row.registeredAt]);
-  const escapeCsv = value => `"${String(value ?? '').replaceAll('"', '""')}"`;
-  const csv = [columns, ...values].map(row => row.map(escapeCsv).join(',')).join('\r\n');
-  const blob = new Blob(['\ufeff', csv], { type: 'text/csv;charset=utf-8' });
-  const url = URL.createObjectURL(blob);
-  const link = document.createElement('a');
-  link.href = url;
-  link.download = 'godrej-nest-secret-santa-registrations.csv';
-  link.click();
-  URL.revokeObjectURL(url);
-}
-
 form.addEventListener('submit', event => {
   event.preventDefault();
   if (!form.reportValidity()) return;
@@ -94,21 +56,19 @@ form.addEventListener('submit', event => {
     whatsapp: String(data.get('whatsapp')).trim(),
     registeredAt: new Date().toISOString()
   };
-  const registrations = getRegistrations();
-  registrations.push(registration);
-
-  try {
-    localStorage.setItem(storageKey, JSON.stringify(registrations));
-  } catch {
-    success.textContent = 'This browser could not save the registration. Please check available storage and try again.';
-    success.classList.add('show');
-    return;
-  }
-
-  success.textContent = `Thank you! ${registration.childName} is on the Secret Santa list. You can download the registrations CSV on this device.`;
+  success.textContent = 'Saving your registration…';
   success.classList.add('show');
-  showExportButton();
-  form.reset();
+  fetch('/api/registrations', {
+    method: 'POST',
+    headers: { 'Content-Type': 'application/json' },
+    body: JSON.stringify(registration)
+  }).then(async response => {
+    const result = await response.json();
+    if (!response.ok) throw new Error(result.error || 'Could not save registration. Please try again.');
+    success.textContent = `Thank you! ${result.childName} is on the Secret Santa list.`;
+    form.reset();
+  }).catch(error => {
+    success.textContent = error.message || 'Could not reach the registration service. Please try again.';
+    success.classList.add('show');
+  });
 });
-
-if (getRegistrations().length) showExportButton();

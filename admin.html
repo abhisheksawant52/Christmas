@@ -1,0 +1,25 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><meta name="theme-color" content="#123b2d">
+  <title>Registration Admin · Godrej Nest Christmas</title><link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin><link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Playfair+Display:wght@600;700&display=swap" rel="stylesheet"><link rel="stylesheet" href="styles.css"><link rel="stylesheet" href="admin.css">
+</head>
+<body class="admin-page">
+  <header class="topbar"><a class="brand" href="/"><span class="brand-mark">✦</span> GODREJ NEST <span class="brand-divider">/</span> COMMUNITY</a><a class="nav-cta" href="/">← Event page</a></header>
+  <main class="admin-main">
+    <section class="admin-heading"><p class="eyebrow dark">GODREJ NEST · CHRISTMAS 2026</p><h1>Little Santas <em>guest list.</em></h1><p>Registrations are saved to the event database and appear here as families sign up.</p></section>
+    <section class="admin-panel">
+      <form id="loginForm" class="admin-login" hidden><label for="adminPassword">Admin password</label><div class="login-row"><input id="adminPassword" type="password" autocomplete="current-password" required placeholder="Enter admin password"><button class="button button-green" type="submit">Sign in</button></div><p id="loginMessage" role="status"></p></form>
+      <div id="dashboard" hidden>
+        <div class="dashboard-top"><div><p class="eyebrow dark">SECRET SANTA REGISTRATIONS</p><h2>Gift exchange list</h2></div><div class="admin-actions"><button id="refreshButton" class="admin-button" type="button">↻ Refresh</button><button id="csvButton" class="admin-button" type="button">Download CSV</button><button id="printButton" class="admin-button primary" type="button">Print list</button><button id="logoutButton" class="admin-button" type="button">Sign out</button></div></div>
+        <div class="list-meta"><span id="registrationCount">0 children registered</span><span id="lastUpdated">Updated just now</span></div>
+        <div class="table-wrap"><table><thead><tr><th>#</th><th>CHILD</th><th>AGE</th><th>WING / FLAT</th><th>MOTHER’S WHATSAPP</th><th>REGISTERED</th></tr></thead><tbody id="registrationRows"></tbody></table></div>
+        <p id="emptyState" class="empty-state" hidden>No registrations yet. New sign-ups will appear when you refresh.</p><p class="privacy-foot">Keep this list private. It includes family contact details for event coordination.</p>
+      </div>
+    </section>
+    <p class="admin-back"><a href="/">← Back to the celebration</a></p>
+  </main>
+  <footer><a class="brand" href="/"><span class="brand-mark">✦</span> GODREJ NEST</a><span>Made with Christmas cheer ♥</span><span>CULTURAL TEAM · 2026</span></footer>
+  <script src="admin.js"></script>
+</body>
+</html>

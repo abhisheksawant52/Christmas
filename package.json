@@ -1,0 +1,8 @@
+{
+  "name": "godrej-nest-christmas-registration",
+  "version": "1.0.0",
+  "private": true,
+  "description": "Christmas event registration and admin list",
+  "scripts": { "start": "node server.js" },
+  "engines": { "node": ">=24.0.0" }
+}
