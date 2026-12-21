@@ -433,3 +433,17 @@ body{font-family:var(--sans);font-size:16px;line-height:1.7}
   .closing>p{font-size:14px}
   footer{font-size:12px}.footer-credit{font-size:11px}
 }
+@media(min-width:761px){
+  .activities.section-wrap{padding:68px clamp(28px,5vw,76px) 92px}
+  .activities .section-heading,.activities .activity-grid{width:100%;max-width:1080px;margin-left:auto;margin-right:auto}
+  .activities .activity-grid{margin-top:38px}
+  .activities .activity-card{min-width:0}
+}
+@media(max-width:760px){
+  .activities.section-wrap{width:calc(100% - 24px);padding:34px 16px 68px}
+  .activities .section-heading{width:100%;max-width:100%;text-align:left}
+  .activities .section-heading h2{font-size:clamp(49px,11.5vw,69px);line-height:.95;overflow-wrap:normal}
+  .activities .section-subtitle{max-width:38ch}
+  .activities .activity-grid{width:100%;max-width:100%;margin:26px auto 0}
+  .activities .activity-card{min-width:0;min-height:245px;padding:22px 20px}
+}
