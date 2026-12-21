@@ -1,4 +1,4 @@
-const { createRegistration, updateRegistration, getRegistrations, publicDatabaseError } = require('../../lib/supabase');
+const { createRegistration, updateRegistration, deleteRegistration, getRegistrations, publicDatabaseError } = require('../../lib/supabase');
 const { validSession } = require('../../lib/admin-auth');
 
 module.exports = async function handler(req, res) {
@@ -7,6 +7,13 @@ module.exports = async function handler(req, res) {
     if (req.method === 'GET') {
       const registrations = await getRegistrations();
       return res.status(200).json({ registrations });
+    }
+    if (req.method === 'DELETE') {
+      const id = Number(req.body?.id);
+      if (!Number.isSafeInteger(id) || id < 1) return res.status(400).json({ error: 'Invalid child record.' });
+      const deleted = await deleteRegistration(id);
+      if (!deleted) return res.status(404).json({ error: 'This child record was not found. Refresh the list and try again.' });
+      return res.status(200).json({ deleted: true });
     }
     const childName = String(req.body?.childName || '').trim();
     const age = Number(req.body?.age);

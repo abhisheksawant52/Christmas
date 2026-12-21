@@ -42,7 +42,13 @@ function renderRows() {
     editButton.textContent = 'Edit';
     editButton.setAttribute('aria-label', `Edit ${item.childName}`);
     editButton.addEventListener('click', () => openEditor(item));
-    actionCell.append(editButton);
+    const deleteButton = document.createElement('button');
+    deleteButton.type = 'button';
+    deleteButton.className = 'row-delete';
+    deleteButton.textContent = 'Delete';
+    deleteButton.setAttribute('aria-label', `Delete ${item.childName}`);
+    deleteButton.addEventListener('click', () => removeRegistration(item, deleteButton));
+    actionCell.append(editButton, deleteButton);
     row.append(actionCell);
     rows.append(row);
   });
@@ -67,6 +73,25 @@ function closeEditor() {
   childEditor.hidden = true;
   childEditor.reset();
   document.getElementById('editorMessage').textContent = '';
+}
+async function removeRegistration(item, button) {
+  const childLabel = item.childName ? `“${item.childName}”` : 'this child';
+  if (!window.confirm(`Delete ${childLabel} from the Christmas registration list? This cannot be undone.`)) return;
+  button.disabled = true;
+  try {
+    const response = await fetch('/api/admin/registrations', {
+      method: 'DELETE',
+      headers: { 'Content-Type': 'application/json' },
+      body: JSON.stringify({ id: item.id })
+    });
+    const result = await response.json();
+    if (!response.ok) throw new Error(result.error || 'Could not delete this child.');
+    await loadRegistrations();
+  } catch (error) {
+    document.getElementById('lastUpdated').textContent = error.message || 'Could not delete this child. Please try again.';
+  } finally {
+    button.disabled = false;
+  }
 }
 loginForm.addEventListener('submit', async event => {
   event.preventDefault();
