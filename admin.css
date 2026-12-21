@@ -52,3 +52,17 @@ td:nth-child(2){color:#542326}
 .admin-heading::after{content:"\1F36B";position:absolute;right:4%;top:12px;font-size:29px;opacity:.58;animation:sweet-drift 4.8s ease-in-out infinite;pointer-events:none}
 @media(max-width:700px){.admin-heading::after{right:8px;top:-16px;font-size:21px}}
 @media(prefers-reduced-motion:reduce){.admin-heading::after{animation:none}}
+@media(max-width:760px){
+  .admin-heading>p:last-child{font-size:14px;line-height:1.65}
+  .dashboard-top .eyebrow{font-size:10px}
+  .admin-button{font-size:11px}
+  .list-meta{font-size:11px}
+  th{font-size:9px}
+  td{font-size:12px}
+  td:first-child{font-size:10px}
+  .empty-state{font-size:13px}
+  .privacy-foot{font-size:10px;line-height:1.6}
+  .admin-login>label{font-size:14px}
+  .login-row input{font-size:14px}
+  .admin-login>p{font-size:13px}
+}
