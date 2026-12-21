@@ -457,9 +457,3 @@ body{font-family:var(--sans);font-size:16px;line-height:1.7}
 .draw-note-icon{display:grid;place-items:center;width:32px;height:32px;border-radius:50%;background:#963a34;color:#fff5dc;font-size:18px}
 .draw-note p{margin:0;font-size:13px;line-height:1.75}.draw-note strong{display:block;margin-bottom:4px;color:#742a28;font:700 19px/1.25 'Bodoni Moda',Georgia,serif}
 @media(max-width:760px){.draw-note{grid-template-columns:28px minmax(0,1fr);gap:10px;margin-top:22px;padding:15px 14px}.draw-note-icon{width:28px;height:28px;font-size:15px}.draw-note p{font-size:14px}.draw-note strong{font-size:18px}}
-/* Disco-lit Christmas green registration button */
-.hero-actions .button-gold{background:linear-gradient(135deg,#46c985,#16844f 58%,#33b873);border:2px solid #d9ffe3;color:#fffdf4;text-shadow:0 1px 1px #125a3c;box-shadow:0 0 11px #4cff9b9c,0 0 25px #ffd45d72,0 8px 24px #210f0f55;animation:register-disco 2.6s ease-in-out infinite}
-.hero-actions .button-gold span{color:#ffe48c;text-shadow:0 0 9px #ffebaa}
-.hero-actions .button-gold:hover,.hero-actions .button-gold:focus-visible{background:linear-gradient(135deg,#62dfa0,#15935a 58%,#41c883);color:#fff;box-shadow:0 0 14px #70ffc0,0 0 34px #ffdc66,0 0 48px #ee6bb4a8,0 12px 30px #210f0f66}
-@keyframes register-disco{0%,100%{box-shadow:0 0 10px #4cff9b9c,0 0 24px #ffd45d72,0 8px 24px #210f0f55}33%{box-shadow:0 0 13px #ffdf70,0 0 30px #ff74b6a8,0 8px 24px #210f0f55}66%{box-shadow:0 0 13px #75f5ff,0 0 30px #a982ffb0,0 8px 24px #210f0f55}}
-@media(prefers-reduced-motion:reduce){.hero-actions .button-gold{animation:none}}
