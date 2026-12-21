@@ -6,6 +6,8 @@ const empty = document.getElementById('emptyState');
 const loginMessage = document.getElementById('loginMessage');
 const childEditor = document.getElementById('childEditor');
 let registrations = [];
+let whatsappRecipients = [];
+let whatsappIndex = 0;
 
 async function loadRegistrations() {
   const response = await fetch('/api/admin/registrations');
@@ -107,6 +109,45 @@ document.getElementById('refreshButton').addEventListener('click', async () => {
   try { await loadRegistrations(); } catch (error) { document.getElementById('lastUpdated').textContent = error.message || 'Could not refresh. Try again.'; }
 });
 document.getElementById('addChildButton').addEventListener('click', () => openEditor());
+const whatsappMessage = document.getElementById('whatsappMessage');
+const whatsappStatus = document.getElementById('whatsappStatus');
+const startWhatsAppQueue = document.getElementById('startWhatsAppQueue');
+const nextWhatsAppChat = document.getElementById('nextWhatsAppChat');
+const stopWhatsAppQueue = document.getElementById('stopWhatsAppQueue');
+function openNextWhatsAppChat() {
+  if (whatsappIndex >= whatsappRecipients.length) {
+    whatsappStatus.textContent = 'All parent chats have been opened. Send any remaining messages in WhatsApp.';
+    nextWhatsAppChat.hidden = true;
+    return;
+  }
+  const phone = whatsappRecipients[whatsappIndex];
+  const url = `https://wa.me/91${phone}?text=${encodeURIComponent(whatsappMessage.value.trim())}`;
+  window.open(url, '_blank', 'noopener,noreferrer');
+  whatsappIndex += 1;
+  whatsappStatus.textContent = `Opened chat ${whatsappIndex} of ${whatsappRecipients.length}. Review and send it in WhatsApp, then open the next chat.`;
+  nextWhatsAppChat.textContent = whatsappIndex < whatsappRecipients.length ? `Open next chat (${whatsappIndex + 1}/${whatsappRecipients.length})` : 'Finish';
+}
+startWhatsAppQueue.addEventListener('click', () => {
+  const message = whatsappMessage.value.trim();
+  if (!message) { whatsappStatus.textContent = 'Write a message first.'; whatsappMessage.focus(); return; }
+  whatsappRecipients = [...new Set(registrations.map(item => String(item.whatsapp || '').replace(/\D/g, '')).filter(phone => /^[6-9]\d{9}$/.test(phone)))];
+  whatsappIndex = 0;
+  if (!whatsappRecipients.length) { whatsappStatus.textContent = 'No valid parent mobile numbers are available.'; return; }
+  startWhatsAppQueue.hidden = true;
+  nextWhatsAppChat.hidden = false;
+  stopWhatsAppQueue.hidden = false;
+  openNextWhatsAppChat();
+});
+nextWhatsAppChat.addEventListener('click', openNextWhatsAppChat);
+stopWhatsAppQueue.addEventListener('click', () => {
+  whatsappRecipients = [];
+  whatsappIndex = 0;
+  startWhatsAppQueue.hidden = false;
+  nextWhatsAppChat.hidden = true;
+  stopWhatsAppQueue.hidden = true;
+  whatsappStatus.textContent = 'WhatsApp message queue ended.';
+});
+whatsappMessage.addEventListener('input', () => { if (whatsappRecipients.length) whatsappStatus.textContent = 'Message updated. It will be used for the next chat you open.'; });
 document.getElementById('closeEditorButton').addEventListener('click', closeEditor);
 document.getElementById('cancelEditorButton').addEventListener('click', closeEditor);
 childEditor.addEventListener('submit', async event => {
