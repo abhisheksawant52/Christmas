@@ -11,6 +11,27 @@ create table if not exists public.christmas_registrations (
   registered_at timestamptz not null default now()
 );
 
+-- Remove duplicate registrations before creating the unique protection index.
+-- Keep the oldest record (lowest id) and delete later duplicates.
+with normalized_duplicates as (
+  select id,
+         row_number() over (
+           partition by
+             lower(regexp_replace(btrim(child_name), '[[:space:]]+', ' ', 'g')),
+             upper(btrim(wing)),
+             btrim(flat_number),
+             btrim(whatsapp)
+           order by registered_at asc nulls last, id asc
+         ) as duplicate_number
+  from public.christmas_registrations
+)
+delete from public.christmas_registrations
+where id in (
+  select id
+  from normalized_duplicates
+  where duplicate_number > 1
+);
+
 create index if not exists christmas_registrations_registered_at_idx
   on public.christmas_registrations (registered_at desc, id desc);
 
