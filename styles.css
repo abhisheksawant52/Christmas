@@ -340,31 +340,35 @@ body{font-family:var(--sans);font-size:16px;line-height:1.7}
 @keyframes children-greet{0%,100%{transform:translateY(0) rotate(-1deg)}50%{transform:translateY(-8px) rotate(1.2deg)}}
 @media(max-width:1000px){.hero h1{font-size:clamp(75px,8vw,108px)}.hero-copy{width:55%}.host-copy strong{font-size:30px}}
 @media(max-width:760px){
-  .hero{padding:43px 21px 40px}
+  .hero{padding:34px 18px 28px}
   .hero-copy{width:100%}
-  .hero h1{font-size:clamp(68px,15.7vw,92px);line-height:.82;letter-spacing:-.03em;margin:20px 0 18px}
-  .hero h1 em{font-size:.8em}
-  .hero-lead{font-size:23px;max-width:540px}
-  .hero-text{font-size:14px}
-  .host-line{margin-top:22px;gap:12px}
-  .host-icon{width:45px;height:45px;flex-basis:45px;font-size:22px}
-  .host-copy .host-kicker{font-size:9px}
-  .host-copy{min-width:0;width:calc(100% - 57px)}
-  .host-copy strong{max-width:245px;font-size:22px;line-height:1.12;overflow-wrap:normal}
-  .hero-art{height:315px;margin-top:9px}
-  .hero-art .santa-figure{width:210px;height:315px;right:calc(50% - 105px);bottom:0}
-  .hero-children{left:3px;bottom:4px;width:105px}
-  .hero-art .hero-stamp,.hero-art .art-ring,.hero-art .art-caption,.hero-art .tree-star,.hero-art .ornament-b,.hero-art .ornament-c,.hero-art .gift-a,.hero-art .orbit-two{display:none}
-  .hero-art .orbit{width:250px;height:250px;left:calc(50% - 125px);top:31px;opacity:.48}
-  .hero-art .ornament-a{top:37px;left:15%;font-size:16px}
-  .hero-art .gift{width:38px;height:31px}
-  .hero-art .gift:before{height:6px;top:12px}
-  .hero-art .gift:after{width:6px;left:16px}
-  .hero-art .gift-b{right:9%;bottom:52px}
+  .hero h1{font-size:clamp(55px,13.2vw,72px);line-height:.8;letter-spacing:-.03em;margin:16px 0 14px}
+  .hero h1 em{font-size:.78em}
+  .hero-lead{font-size:19px;line-height:1.22;max-width:540px;margin:17px 0 6px}
+  .hero-text{font-size:12px;line-height:1.55;margin-bottom:14px}
+  .hero-actions{gap:14px}
+  .hero-actions .button-gold{min-height:43px;padding:0 14px;font-size:10px}
+  .hero-secondary{font-size:10px}
+  .host-line{margin-top:16px;gap:10px}
+  .host-icon{width:38px;height:38px;flex-basis:38px;font-size:19px}
+  .host-copy .host-kicker{font-size:8px}
+  .host-copy{min-width:0;width:calc(100% - 48px)}
+  .host-copy strong{max-width:230px;font-size:19px;line-height:1.1;overflow-wrap:normal}
+  .hero-art{height:255px;margin-top:5px;max-width:360px}
+  .hero-art .santa-figure{width:170px;height:255px;right:calc(50% - 85px);bottom:0}
+  .hero-children{left:4px;bottom:2px;width:85px}
+  .hero-art .hero-stamp,.hero-art .art-ring,.hero-art .art-caption,.hero-art .tree-star,.hero-art .ornament-b,.hero-art .ornament-c,.hero-art .gift-a,.hero-art .orbit-two{display:none!important}
+  .hero-art .orbit{width:215px;height:215px;left:calc(50% - 107px);top:20px;opacity:.36}
+  .hero-art .ornament-a{top:25px;left:12%;font-size:14px}
+  .hero-art .gift{width:32px;height:26px}
+  .hero-art .gift:before{height:5px;top:10px}
+  .hero-art .gift:after{width:5px;left:13px}
+  .hero-art .gift-b{right:8%;bottom:38px}
+  .snowfall{opacity:.18}
   .section-heading h2,.register-intro h2{font-size:clamp(57px,12vw,78px)}
   .secret-copy h2{font-size:clamp(53px,11vw,72px)}
   .section-subtitle,.activity-card p,.secret-intro,.rules li p,.registration-steps ol,.register-intro>p:not(.eyebrow){font-size:14px}
   .activity-card h3{font-size:33px}
 }
-@media(max-width:380px){.hero h1{font-size:65px}.host-copy strong{font-size:20px;max-width:210px}.hero-art{height:290px}.hero-art .santa-figure{width:190px;height:285px;right:calc(50% - 95px)}.hero-children{width:92px;left:1px}}
+@media(max-width:380px){.hero h1{font-size:52px}.host-copy strong{font-size:17px;max-width:200px}.hero-art{height:235px}.hero-art .santa-figure{width:157px;height:235px;right:calc(50% - 78px)}.hero-children{width:78px;left:1px}}
 @media(prefers-reduced-motion:reduce){.hero-children,.gift-a,.gift-b{animation:none}}
