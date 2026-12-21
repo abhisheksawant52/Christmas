@@ -575,7 +575,6 @@ body{font-family:var(--sans);font-size:16px;line-height:1.7}
 }
 .hero-countdown-units b{font:700 13px/1 var(--sans)}
 .hero-countdown-units small{color:#d8cba8;font-size:8px}
-.hero-countdown-units>span:last-child b{animation:countdown-tick 1s ease-in-out infinite}
 .screen-reader-only{
   position:absolute;
   width:1px;
@@ -803,10 +802,6 @@ body{font-family:var(--sans);font-size:16px;line-height:1.7}
   0%,100%{opacity:.35;transform:translateY(0) rotate(0) scale(.92)}
   50%{opacity:.9;transform:translateY(-8px) rotate(18deg) scale(1.12)}
 }
-@keyframes countdown-tick{
-  0%,100%{transform:translateY(0);opacity:1}
-  50%{transform:translateY(-2px);opacity:.8}
-}
 @media(max-width:760px){
   .public-registration{padding:35px 18px}
   .public-roster-panel{padding:24px 20px}
@@ -819,7 +814,7 @@ body{font-family:var(--sans);font-size:16px;line-height:1.7}
 @media(prefers-reduced-motion:reduce){
   .public-registration::before,.public-registration::after,
   .hero-registration-deadline,.hero-countdown,
-  .hero-countdown-units>span:last-child b,.public-registration-names li,.roster-skeleton span{
+  .public-registration-names li,.roster-skeleton span{
     animation:none;
   }
 }
@@ -897,4 +892,52 @@ body{font-family:var(--sans);font-size:16px;line-height:1.7}
   .sticky-register-cta,.public-registration-search-clear{animation:none;transition:none}
   .public-registration-names mark.search-match{animation:none}
   .public-registration-names li:not(.roster-empty-state):not(.roster-skeleton){transition:none}
+}
+
+.hero-copy{animation:none}
+.hero-copy>:is(.eyebrow,h1,.hero-lead,.hero-text,.hero-actions,.hero-registration-meta,.host-line){
+  animation:hero-content-enter .55s cubic-bezier(.2,.7,.2,1) both;
+}
+.hero-copy>.eyebrow{animation-delay:.04s}
+.hero-copy>:nth-child(2){animation-delay:.12s}
+.hero-copy>.hero-lead{animation-delay:.2s}
+.hero-copy>.hero-text{animation-delay:.28s}
+.hero-copy>.hero-actions{animation-delay:.36s}
+.hero-copy>.hero-registration-meta{animation-delay:.44s}
+.hero-copy>.host-line{animation-delay:.52s}
+@keyframes hero-content-enter{
+  from{opacity:0;transform:translateY(14px)}
+  to{opacity:1;transform:translateY(0)}
+}
+.activity-card.reveal-ready.is-visible:hover{transform:translateY(-7px)}
+@media(hover:none){
+  .activity-card.reveal-ready.is-visible:active{
+    transform:scale(.985);
+    box-shadow:0 10px 24px #0002;
+  }
+}
+.registration-form :is(input,select).field-error-shake{
+  animation:field-error-shake .36s ease both;
+  border-color:#b63b32!important;
+  box-shadow:0 0 0 3px #b63b3220!important;
+}
+@keyframes field-error-shake{
+  0%,100%{transform:translateX(0)}
+  22%{transform:translateX(-5px)}
+  48%{transform:translateX(4px)}
+  72%{transform:translateX(-2px)}
+}
+@media(max-width:760px){
+  .activity-card.reveal-ready.is-visible:hover{transform:none}
+  .activity-card.reveal-ready.is-visible:active{transform:scale(.985)}
+}
+@media(prefers-reduced-motion:reduce){
+  .hero-copy>:is(.eyebrow,h1,.hero-lead,.hero-text,.hero-actions,.hero-registration-meta,.host-line){
+    animation:none;
+    opacity:1;
+    transform:none;
+  }
+  .activity-card.reveal-ready.is-visible:hover,
+  .activity-card.reveal-ready.is-visible:active{transform:none}
+  .registration-form :is(input,select).field-error-shake{animation:none}
 }

@@ -55,10 +55,27 @@ const registrationDeadline = Date.parse('2026-12-26T00:00:00+05:30');
 let lastDisplayedNames = null;
 let registeredNames = [];
 
+function updateCountdownUnit(unit, value) {
+  const element = countdownElements[unit];
+  const displayValue = String(value).padStart(2, '0');
+  if (element.textContent === displayValue) return;
+
+  element.textContent = displayValue;
+  if (!reduceMotion) {
+    element.animate(
+      [
+        { transform: 'translateY(2px) scale(.94)', opacity: 0.65 },
+        { transform: 'translateY(0) scale(1)', opacity: 1 }
+      ],
+      { duration: 260, easing: 'ease-out' }
+    );
+  }
+}
+
 function updateRegistrationCountdown() {
   const remaining = registrationDeadline - Date.now();
   if (remaining <= 0) {
-    Object.values(countdownElements).forEach(element => { element.textContent = '00'; });
+    Object.keys(countdownElements).forEach(unit => updateCountdownUnit(unit, 0));
     countdownMessage.textContent = 'Registration has closed.';
     heroCountdown.setAttribute('aria-label', 'Registration has closed.');
     return;
@@ -72,7 +89,7 @@ function updateRegistrationCountdown() {
     seconds: seconds % 60
   };
   for (const [unit, value] of Object.entries(units)) {
-    countdownElements[unit].textContent = String(value).padStart(2, '0');
+    updateCountdownUnit(unit, value);
   }
   heroCountdown.setAttribute('aria-label', `Time remaining to register: ${units.days} days, ${units.hours} hours, ${units.minutes} minutes, ${units.seconds} seconds.`);
 }
@@ -175,6 +192,24 @@ window.setInterval(updateRegistrationCountdown, 1000);
 loadPublicRegistrations();
 window.setInterval(loadPublicRegistrations, 30000);
 
+form.addEventListener('invalid', event => {
+  const field = event.target;
+  if (!(field instanceof HTMLInputElement) && !(field instanceof HTMLSelectElement)) return;
+  field.classList.remove('field-error-shake');
+  void field.offsetWidth;
+  field.classList.add('field-error-shake');
+}, true);
+
+function clearFieldErrorAnimation(event) {
+  const field = event.target;
+  if (field instanceof HTMLInputElement || field instanceof HTMLSelectElement) {
+    field.classList.remove('field-error-shake');
+  }
+}
+
+form.addEventListener('input', clearFieldErrorAnimation);
+form.addEventListener('change', clearFieldErrorAnimation);
+
 if (snowCanvas && snowContext && !reduceMotion) {
   let flakes = [];
   let width = 0;
@@ -264,7 +299,7 @@ form.addEventListener('submit', event => {
   });
 });
 
-const animatedSections = document.querySelectorAll('.public-registration, .activities, .secret-section, .dress-code, .register-section, .closing, .activity-card, .gift-note, .registration-form');
+const animatedSections = document.querySelectorAll('.public-registration, .event-strip, .activities, .secret-section, .dress-code, .register-section, .closing, .activity-card, .gift-note, .registration-form');
 if (!reduceMotion && 'IntersectionObserver' in window) {
   const revealObserver = new IntersectionObserver(entries => {
     for (const entry of entries) {
