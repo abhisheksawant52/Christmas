@@ -37,6 +37,97 @@ registrationDialog.addEventListener('click', event => {
 const snowCanvas = document.querySelector('.snowfall');
 const snowContext = snowCanvas?.getContext('2d');
 const reduceMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+const publicRegistrationNames = document.getElementById('publicRegistrationNames');
+const publicRegistrationCount = document.getElementById('publicRegistrationCount');
+const publicRegistrationCountLabel = document.getElementById('publicRegistrationCountLabel');
+const publicRegistrationStatus = document.getElementById('publicRegistrationStatus');
+const countdownElements = {
+  days: document.getElementById('countdownDays'),
+  hours: document.getElementById('countdownHours'),
+  minutes: document.getElementById('countdownMinutes'),
+  seconds: document.getElementById('countdownSeconds')
+};
+const countdownMessage = document.getElementById('countdownMessage');
+const registrationDeadline = Date.parse('2026-12-26T00:00:00+05:30');
+let lastDisplayedNames = null;
+
+function updateRegistrationCountdown() {
+  const remaining = registrationDeadline - Date.now();
+  if (remaining <= 0) {
+    Object.values(countdownElements).forEach(element => { element.textContent = '00'; });
+    countdownMessage.textContent = 'Registration has closed.';
+    return;
+  }
+
+  const seconds = Math.floor(remaining / 1000);
+  const units = {
+    days: Math.floor(seconds / 86400),
+    hours: Math.floor((seconds % 86400) / 3600),
+    minutes: Math.floor((seconds % 3600) / 60),
+    seconds: seconds % 60
+  };
+  for (const [unit, value] of Object.entries(units)) {
+    countdownElements[unit].textContent = String(value).padStart(2, '0');
+  }
+  countdownMessage.textContent = 'There’s still time to join the celebration!';
+}
+
+function renderPublicRegistrations(names) {
+  if (JSON.stringify(names) === lastDisplayedNames) return;
+  lastDisplayedNames = JSON.stringify(names);
+
+  const previousCount = publicRegistrationCount.textContent;
+  publicRegistrationCount.textContent = names.length.toLocaleString('en-IN');
+  publicRegistrationCountLabel.textContent = names.length === 1 ? 'child registered' : 'children registered';
+  if (!reduceMotion && previousCount !== publicRegistrationCount.textContent) {
+    publicRegistrationCount.animate(
+      [{ transform: 'scale(.75)', opacity: 0.45 }, { transform: 'scale(1.12)', opacity: 1, offset: 0.7 }, { transform: 'scale(1)', opacity: 1 }],
+      { duration: 500, easing: 'cubic-bezier(.2,.75,.25,1)' }
+    );
+  }
+
+  publicRegistrationNames.replaceChildren();
+  if (names.length === 0) {
+    const emptyItem = document.createElement('li');
+    emptyItem.textContent = 'No registrations yet.';
+    publicRegistrationNames.append(emptyItem);
+    return;
+  }
+
+  names.forEach((name, index) => {
+    const item = document.createElement('li');
+    item.textContent = name;
+    item.style.setProperty('--roster-index', String(Math.min(index, 12)));
+    publicRegistrationNames.append(item);
+  });
+}
+
+async function loadPublicRegistrations() {
+  try {
+    const response = await fetch('/api/registration-summary');
+    const result = await response.json();
+    if (!response.ok) throw new Error(result.error || 'Could not load the registration list.');
+    if (!Array.isArray(result.registrations) || result.registrations.some(item => typeof item.childName !== 'string')) {
+      throw new Error('The registration list response was invalid.');
+    }
+    renderPublicRegistrations(result.registrations.map(item => item.childName.trim()).filter(Boolean));
+    publicRegistrationStatus.textContent = '';
+  } catch (error) {
+    publicRegistrationStatus.textContent = error.message || 'Could not load registered names. Please try again shortly.';
+    if (lastDisplayedNames === null) {
+      publicRegistrationNames.replaceChildren();
+      const errorItem = document.createElement('li');
+      errorItem.textContent = 'Names are temporarily unavailable.';
+      publicRegistrationNames.append(errorItem);
+    }
+  }
+}
+
+updateRegistrationCountdown();
+window.setInterval(updateRegistrationCountdown, 1000);
+loadPublicRegistrations();
+window.setInterval(loadPublicRegistrations, 30000);
+
 if (snowCanvas && snowContext && !reduceMotion) {
   let flakes = [];
   let width = 0;
@@ -106,6 +197,7 @@ form.addEventListener('submit', event => {
     }
     success.textContent = `Thank you! ${result.childName} is on the Secret Santa list.`;
     form.reset();
+    loadPublicRegistrations();
     openRegistrationDialog({
       title: 'Registration complete!',
       message: `Thank you! ${result.childName} has been registered for the Secret Santa celebration.`
@@ -125,7 +217,7 @@ form.addEventListener('submit', event => {
   });
 });
 
-const animatedSections = document.querySelectorAll('.activities, .secret-section, .dress-code, .register-section, .closing, .activity-card, .gift-note, .registration-form');
+const animatedSections = document.querySelectorAll('.public-registration, .activities, .secret-section, .dress-code, .register-section, .closing, .activity-card, .gift-note, .registration-form');
 if (!reduceMotion && 'IntersectionObserver' in window) {
   const revealObserver = new IntersectionObserver(entries => {
     for (const entry of entries) {

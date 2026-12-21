@@ -6,6 +6,7 @@ const port = Number(process.env.PORT || 3000);
 const root = __dirname;
 const routes = {
   'POST /api/registrations': require('./api/registrations'),
+  'GET /api/registration-summary': require('./api/registration-summary'),
   'POST /api/admin/login': require('./api/admin/login'),
   'POST /api/admin/logout': require('./api/admin/logout'),
   'GET /api/admin/registrations': require('./api/admin/registrations'),

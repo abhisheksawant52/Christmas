@@ -568,6 +568,140 @@ body{font-family:var(--sans);font-size:16px;line-height:1.7}
   .activities .activity-grid{margin-top:38px}
   .activities .activity-card{min-width:0}
 }
+.public-registration{
+  position:relative;
+  overflow:hidden;
+  padding:clamp(34px,6vw,78px) clamp(18px,7vw,100px);
+  background:linear-gradient(135deg,#e9efe5,#f8f4e8 52%,#f0e2d9);
+}
+.public-registration::before,.public-registration::after{
+  position:absolute;
+  color:#c49b58;
+  opacity:.45;
+  pointer-events:none;
+}
+.public-registration::before{content:"✦";top:10%;left:5%;font-size:27px;animation:roster-spark 3.2s ease-in-out infinite}
+.public-registration::after{content:"✧";right:6%;bottom:9%;font-size:34px;animation:roster-spark 3.2s .8s ease-in-out infinite}
+.public-registration-inner{
+  position:relative;
+  z-index:1;
+  display:grid;
+  grid-template-columns:minmax(0,1fr) minmax(0,1fr);
+  gap:clamp(20px,4vw,48px);
+  max-width:1160px;
+  margin:0 auto;
+}
+.registration-countdown-panel,.public-roster-panel{
+  min-width:0;
+  padding:clamp(23px,3vw,38px);
+  border:1px solid rgba(255,255,255,.62);
+  border-radius:5px;
+  box-shadow:0 18px 48px rgba(27,48,35,.12);
+}
+.registration-countdown-panel{
+  position:relative;
+  overflow:hidden;
+  background:linear-gradient(145deg,#173e30,#0c2b21);
+  color:#fff;
+}
+.registration-countdown-panel::after{
+  position:absolute;
+  content:"";
+  width:230px;
+  height:230px;
+  right:-105px;
+  top:-110px;
+  border:1px solid rgba(232,194,119,.2);
+  border-radius:50%;
+  box-shadow:0 0 0 24px rgba(232,194,119,.04),0 0 0 48px rgba(232,194,119,.03);
+}
+.registration-countdown-panel .eyebrow,.public-roster-panel .eyebrow{margin-bottom:10px}
+.registration-countdown-panel h2{
+  position:relative;
+  z-index:1;
+  margin:0;
+  color:#fff8e9;
+  font:700 clamp(29px,3.4vw,43px)/1.1 var(--serif);
+}
+.countdown-deadline{position:relative;z-index:1;margin:8px 0 23px;color:#c8d8ca;font-size:12px}
+.registration-countdown{
+  position:relative;
+  z-index:1;
+  display:grid;
+  grid-template-columns:repeat(4,minmax(0,1fr));
+  gap:9px;
+}
+.countdown-unit{
+  display:grid;
+  justify-items:center;
+  gap:5px;
+  padding:12px 5px 10px;
+  border:1px solid rgba(232,194,119,.27);
+  border-radius:4px;
+  background:rgba(255,255,255,.07);
+  backdrop-filter:blur(4px);
+}
+.countdown-unit span{color:#f7d58d;font:700 clamp(22px,3vw,35px)/1 var(--sans);font-variant-numeric:tabular-nums}
+.countdown-unit small{color:#d8e1d8;font-size:9px;letter-spacing:.08em;text-transform:uppercase}
+.countdown-unit:last-child span{animation:countdown-tick 1s ease-in-out infinite}
+.countdown-message{position:relative;z-index:1;min-height:1.5em;margin:15px 0 0;color:#e5e9dd;font-size:11px}
+.public-roster-panel{background:rgba(255,255,255,.9)}
+.public-registration-count{display:flex;align-items:baseline;gap:8px;margin:0;color:#68756b;font-size:12px}
+.public-registration-count strong{color:#963a34;font:700 35px/1 var(--serif);font-variant-numeric:tabular-nums}
+.public-roster-caption{margin:7px 0 15px;color:#849087;font-size:10px}
+.public-registration-names{
+  display:flex;
+  flex-wrap:wrap;
+  align-content:flex-start;
+  gap:8px;
+  min-height:48px;
+  max-height:205px;
+  overflow-y:auto;
+  margin:0;
+  padding:2px 6px 6px 0;
+  list-style:none;
+  scrollbar-color:#b9c9b9 transparent;
+  scrollbar-width:thin;
+}
+.public-registration-names li{
+  padding:7px 11px;
+  border:1px solid #e8e3d6;
+  border-radius:999px;
+  background:#f7f5ef;
+  color:#31463a;
+  font-size:11px;
+  line-height:1.35;
+  animation:roster-name-in .42s both;
+  animation-delay:calc(var(--roster-index,0) * 35ms);
+}
+.public-registration-status{min-height:1.4em;margin:10px 0 0;color:#913b35;font-size:10px}
+@keyframes roster-name-in{
+  from{opacity:0;transform:translateY(8px) scale(.96)}
+  to{opacity:1;transform:translateY(0) scale(1)}
+}
+@keyframes roster-spark{
+  0%,100%{opacity:.35;transform:translateY(0) rotate(0) scale(.92)}
+  50%{opacity:.9;transform:translateY(-8px) rotate(18deg) scale(1.12)}
+}
+@keyframes countdown-tick{
+  0%,100%{transform:translateY(0);opacity:1}
+  50%{transform:translateY(-2px);opacity:.8}
+}
+@media(max-width:760px){
+  .public-registration{padding:35px 18px}
+  .public-registration-inner{grid-template-columns:1fr;gap:15px}
+  .registration-countdown-panel,.public-roster-panel{padding:24px 20px}
+  .registration-countdown{gap:6px}
+  .countdown-unit{padding:11px 3px 9px}
+  .countdown-unit small{font-size:8px}
+  .public-registration-names{max-height:230px}
+}
+@media(prefers-reduced-motion:reduce){
+  .public-registration::before,.public-registration::after,
+  .countdown-unit:last-child span,.public-registration-names li{
+    animation:none;
+  }
+}
 @media(max-width:760px){
   .activities.section-wrap{width:calc(100% - 24px);padding:34px 16px 68px}
   .activities .section-heading{width:100%;max-width:100%;text-align:left}
