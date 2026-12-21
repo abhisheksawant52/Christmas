@@ -11,16 +11,19 @@ create table if not exists public.christmas_registrations (
   registered_at timestamptz not null default now()
 );
 
--- Remove duplicate registrations before creating the unique protection index.
--- Keep the oldest record (lowest id) and delete later duplicates.
+-- Rebuild the duplicate guard around the child's name and apartment,
+-- irrespective of which parent/guardian mobile number was used.
+drop index if exists public.christmas_registrations_duplicate_idx;
+
+-- Remove duplicates before creating the unique protection index.
+-- Keep the earliest registration and delete later duplicates for the same child/flat.
 with normalized_duplicates as (
   select id,
          row_number() over (
            partition by
              lower(regexp_replace(btrim(child_name), '[[:space:]]+', ' ', 'g')),
              upper(btrim(wing)),
-             btrim(flat_number),
-             btrim(whatsapp)
+             btrim(flat_number)
            order by registered_at asc nulls last, id asc
          ) as duplicate_number
   from public.christmas_registrations
@@ -38,9 +41,8 @@ create index if not exists christmas_registrations_registered_at_idx
 create unique index if not exists christmas_registrations_duplicate_idx
   on public.christmas_registrations (
     lower(regexp_replace(btrim(child_name), '[[:space:]]+', ' ', 'g')),
-    wing,
-    flat_number,
-    whatsapp
+    upper(btrim(wing)),
+    btrim(flat_number)
   );
 
 -- Browser clients receive no table access. Server requests use the private service-role key.
