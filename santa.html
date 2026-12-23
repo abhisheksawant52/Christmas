@@ -11,12 +11,19 @@
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Bodoni+Moda:opsz,wght@6..96,600;6..96,700&family=Manrope:wght@400;500;600;700;800&display=swap" rel="stylesheet">
   <link rel="stylesheet" href="santa.css">
+  <link rel="stylesheet" href="santa-animations.css">
 </head>
 <body>
   <main class="chit-card">
     <a class="brand" href="/">✦ GODREJ NEST <span>· CHRISTMAS 2026</span></a>
-    <p class="event-title">GODREJ NEST CHRISTMAS CELEBRATION</p>
+    <p class="event-title">Godrej Nest Christmas 2026 Celebration</p>
     <p class="initiative">An initiative by <strong>Godrej Nest Cultural Team</strong></p>
+    <div class="santa-scene" aria-hidden="true">
+      <span class="santa-star star-one">✦</span>
+      <span class="santa-star star-two">✧</span>
+      <span class="santa-star star-three">✦</span>
+      <img class="santa-figure" src="christmas-santa.png" alt="">
+    </div>
     <div class="gift-icon" aria-hidden="true">🎁</div>
     <p class="eyebrow">A LITTLE CHRISTMAS SURPRISE</p>
     <h1 id="chitTitle">Your Secret Santa <em>chit.</em></h1>
@@ -24,6 +31,7 @@
     <section id="reveal" class="reveal" hidden aria-live="polite">
       <p>Your child is bringing a gift for</p>
       <h2 id="recipientName"></h2>
+      <p class="recipient-age" id="recipientAge"></p>
       <p class="recipient-home" id="recipientHome"></p>
       <p class="reminder">Keep the name a secret—and bring one wrapped gift to the celebration!</p>
     </section>

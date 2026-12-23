@@ -18,7 +18,7 @@ const routes = {
   'DELETE /api/admin/draw': require('./api/admin/draw'),
   'GET /api/draw': require('./api/draw')
 };
-const publicFiles = new Set(['index.html', 'admin.html', 'santa.html', 'styles.css', 'admin.css', 'santa.css', 'script.js', 'admin.js', 'santa.js', 'christmas-santa.png', 'christmas-3d-cast.png', 'christmas-3d-sweets.png', 'christmas-3d-reindeer.svg', 'christmas-3d-gift.svg', 'christmas-3d-treasure.svg']);
+const publicFiles = new Set(['index.html', 'admin.html', 'santa.html', 'styles.css', 'admin.css', 'santa.css', 'santa-animations.css', 'script.js', 'admin.js', 'santa.js', 'christmas-santa.png', 'christmas-3d-cast.png', 'christmas-3d-sweets.png', 'christmas-3d-reindeer.svg', 'christmas-3d-gift.svg', 'christmas-3d-treasure.svg']);
 const mime = { '.html': 'text/html; charset=utf-8', '.css': 'text/css; charset=utf-8', '.js': 'text/javascript; charset=utf-8', '.png': 'image/png', '.svg': 'image/svg+xml' };
 
 function readJson(req) {

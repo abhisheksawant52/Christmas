@@ -12,6 +12,8 @@ async function openChit() {
     const result = await response.json();
     if (!response.ok) throw new Error(result.error || 'We could not open this Secret Santa chit right now. Please try again shortly.');
     document.getElementById('recipientName').textContent = result.recipientName;
+    document.getElementById('recipientAge').textContent =
+      Number.isInteger(result.age) && result.age >= 1 ? `Age ${result.age}` : 'Age unavailable';
     document.getElementById('recipientHome').textContent = `Godrej Nest · ${result.wing}-${result.flatNumber}`;
     chitMessage.textContent = 'Your child’s Secret Santa name is ready!';
     reveal.hidden = false;
