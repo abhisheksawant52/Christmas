@@ -11,9 +11,14 @@ const routes = {
   'POST /api/admin/logout': require('./api/admin/logout'),
   'GET /api/admin/registrations': require('./api/admin/registrations'),
   'POST /api/admin/registrations': require('./api/admin/registrations'),
-  'PATCH /api/admin/registrations': require('./api/admin/registrations')
+  'DELETE /api/admin/registrations': require('./api/admin/registrations'),
+  'PATCH /api/admin/registrations': require('./api/admin/registrations'),
+  'GET /api/admin/draw': require('./api/admin/draw'),
+  'POST /api/admin/draw': require('./api/admin/draw'),
+  'DELETE /api/admin/draw': require('./api/admin/draw'),
+  'GET /api/draw': require('./api/draw')
 };
-const publicFiles = new Set(['index.html', 'admin.html', 'styles.css', 'admin.css', 'script.js', 'admin.js', 'christmas-santa.png', 'christmas-3d-cast.png', 'christmas-3d-sweets.png', 'christmas-3d-reindeer.svg', 'christmas-3d-gift.svg', 'christmas-3d-treasure.svg']);
+const publicFiles = new Set(['index.html', 'admin.html', 'santa.html', 'styles.css', 'admin.css', 'santa.css', 'script.js', 'admin.js', 'santa.js', 'christmas-santa.png', 'christmas-3d-cast.png', 'christmas-3d-sweets.png', 'christmas-3d-reindeer.svg', 'christmas-3d-gift.svg', 'christmas-3d-treasure.svg']);
 const mime = { '.html': 'text/html; charset=utf-8', '.css': 'text/css; charset=utf-8', '.js': 'text/javascript; charset=utf-8', '.png': 'image/png', '.svg': 'image/svg+xml' };
 
 function readJson(req) {
@@ -35,6 +40,7 @@ const server = http.createServer(async (req, res) => {
   const handler = routes[`${req.method} ${url.pathname}`];
   if (handler) {
     try {
+      req.query = Object.fromEntries(url.searchParams);
       req.body = ['POST', 'PATCH'].includes(req.method) ? await readJson(req) : undefined;
       res.status = status => { res.statusCode = status; return res; };
       res.json = data => {

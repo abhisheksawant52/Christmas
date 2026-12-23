@@ -8,6 +8,7 @@ const childEditor = document.getElementById('childEditor');
 let registrations = [];
 let whatsappRecipients = [];
 let whatsappIndex = 0;
+let secretSantaDraw = [];
 
 async function loadRegistrations() {
   const response = await fetch('/api/admin/registrations');
@@ -16,7 +17,90 @@ async function loadRegistrations() {
   if (!response.ok) throw new Error(result.error || 'Could not load registrations. Please refresh.');
   registrations = result.registrations;
   renderRows();
+  dashboard.hidden = false;
+  try {
+    if (!await loadSecretSantaDraw()) return false;
+  } catch (error) {
+    document.getElementById('drawStatus').textContent = error.message || 'Could not load the Secret Santa draw. Please refresh.';
+  }
   return true;
+}
+async function loadSecretSantaDraw() {
+  const response = await fetch('/api/admin/draw');
+  if (response.status === 401) { dashboard.hidden = true; loginForm.hidden = false; return false; }
+  const result = await response.json();
+  if (!response.ok) throw new Error(result.error || 'Could not load the Secret Santa draw.');
+  secretSantaDraw = result.draw;
+  renderSecretSantaDraw();
+  return true;
+}
+function renderSecretSantaDraw() {
+  const drawRows = document.getElementById('drawRows');
+  const drawLinksWrap = document.getElementById('drawLinksWrap');
+  const generateDrawButton = document.getElementById('generateDrawButton');
+  const resetDrawButton = document.getElementById('resetDrawButton');
+  drawRows.replaceChildren();
+  const assignments = new Map(secretSantaDraw.map(item => [String(item.giverRegistrationId), item]));
+  const drawOutOfSync = secretSantaDraw.length > 0 &&
+    (secretSantaDraw.length !== registrations.length || registrations.some(item => !assignments.has(String(item.id))));
+  registrations.forEach(item => {
+    const assignment = assignments.get(String(item.id));
+    if (!assignment) return;
+    const link = `${window.location.origin}/santa.html?token=${encodeURIComponent(assignment.token)}`;
+    const row = document.createElement('tr');
+    cell(row, item.childName);
+    cell(row, item.whatsapp ? `+91 ${item.whatsapp}` : '—');
+    const linkCell = document.createElement('td');
+    const linkAnchor = document.createElement('a');
+    linkAnchor.className = 'draw-link';
+    linkAnchor.href = link;
+    linkAnchor.target = '_blank';
+    linkAnchor.rel = 'noopener noreferrer';
+    linkAnchor.textContent = 'Open private link';
+    linkCell.append(linkAnchor);
+    row.append(linkCell);
+    const actionCell = document.createElement('td');
+    const shareButton = document.createElement('button');
+    shareButton.type = 'button';
+    shareButton.className = 'row-edit';
+    shareButton.textContent = 'Share on WhatsApp';
+    shareButton.disabled = drawOutOfSync || !/^[6-9]\d{9}$/.test(String(item.whatsapp || '').replace(/\D/g, ''));
+    shareButton.setAttribute('aria-label', `Share ${item.childName}'s Secret Santa link on WhatsApp`);
+    shareButton.addEventListener('click', () => {
+      const phone = String(item.whatsapp).replace(/\D/g, '');
+      const message = document.getElementById('drawMessage').value
+        .replaceAll('{childName}', item.childName)
+        .replaceAll('{link}', link);
+      window.open(`https://wa.me/91${phone}?text=${encodeURIComponent(message)}`, '_blank', 'noopener,noreferrer');
+    });
+    const copyButton = document.createElement('button');
+    copyButton.type = 'button';
+    copyButton.className = 'row-edit';
+    copyButton.textContent = 'Copy link';
+    copyButton.disabled = drawOutOfSync;
+    copyButton.addEventListener('click', async () => {
+      try {
+        await navigator.clipboard.writeText(link);
+        document.getElementById('drawStatus').textContent = `Copied ${item.childName}'s private link.`;
+      } catch {
+        document.getElementById('drawStatus').textContent = 'Could not copy the link. Open it and copy the address from your browser.';
+      }
+    });
+    actionCell.append(shareButton, copyButton);
+    row.append(actionCell);
+    drawRows.append(row);
+  });
+  const isDrawReady = secretSantaDraw.length > 0;
+  generateDrawButton.hidden = isDrawReady;
+  resetDrawButton.hidden = !isDrawReady;
+  drawLinksWrap.hidden = !isDrawReady;
+  if (drawOutOfSync) {
+    document.getElementById('drawStatus').textContent = 'The draw does not match the current guest list. Reset it and generate a new draw before sharing links.';
+  } else if (isDrawReady) {
+    document.getElementById('drawStatus').textContent = `Private links are ready for ${secretSantaDraw.length} ${secretSantaDraw.length === 1 ? 'child' : 'children'}.`;
+  } else {
+    document.getElementById('drawStatus').textContent = 'No draw has been generated yet.';
+  }
 }
 function cell(row, value) {
   const td = document.createElement('td');
@@ -107,6 +191,45 @@ loginForm.addEventListener('submit', async event => {
 });
 document.getElementById('refreshButton').addEventListener('click', async () => {
   try { await loadRegistrations(); } catch (error) { document.getElementById('lastUpdated').textContent = error.message || 'Could not refresh. Try again.'; }
+});
+document.getElementById('generateDrawButton').addEventListener('click', async event => {
+  const button = event.currentTarget;
+  if (registrations.length < 2) {
+    document.getElementById('drawStatus').textContent = 'At least two children must be registered before you can create a draw.';
+    return;
+  }
+  if (!window.confirm(`Generate one Secret Santa assignment for each of the ${registrations.length} registered children? Each child will be assigned someone else.`)) return;
+  button.disabled = true;
+  document.getElementById('drawStatus').textContent = 'Creating the draw…';
+  try {
+    const response = await fetch('/api/admin/draw', { method: 'POST' });
+    const result = await response.json();
+    if (!response.ok) throw new Error(result.error || 'Could not create the draw.');
+    secretSantaDraw = result.draw;
+    renderSecretSantaDraw();
+  } catch (error) {
+    document.getElementById('drawStatus').textContent = error.message || 'Could not create the draw. Please try again.';
+  } finally {
+    button.disabled = false;
+  }
+});
+document.getElementById('resetDrawButton').addEventListener('click', async event => {
+  if (!window.confirm('Reset this Secret Santa draw? All links already shared with parents will stop working. This cannot be undone.')) return;
+  const button = event.currentTarget;
+  button.disabled = true;
+  document.getElementById('drawStatus').textContent = 'Resetting the draw…';
+  try {
+    const response = await fetch('/api/admin/draw', { method: 'DELETE' });
+    const result = await response.json();
+    if (!response.ok) throw new Error(result.error || 'Could not reset the draw.');
+    secretSantaDraw = [];
+    renderSecretSantaDraw();
+    document.getElementById('drawStatus').textContent = 'Draw reset. Previously shared links are invalid.';
+  } catch (error) {
+    document.getElementById('drawStatus').textContent = error.message || 'Could not reset the draw. Please try again.';
+  } finally {
+    button.disabled = false;
+  }
 });
 document.getElementById('addChildButton').addEventListener('click', () => openEditor());
 const whatsappMessage = document.getElementById('whatsappMessage');
@@ -209,9 +332,10 @@ document.getElementById('csvButton').addEventListener('click', () => {
 document.getElementById('logoutButton').addEventListener('click', async () => {
   await fetch('/api/admin/logout', { method: 'POST' });
   registrations = [];
+  secretSantaDraw = [];
   dashboard.hidden = true;
   loginForm.hidden = false;
   document.getElementById('adminPassword').value = '';
 });
 loadRegistrations().then(isSignedIn => { if (isSignedIn) dashboard.hidden = false; }).catch(() => { loginForm.hidden = false; loginMessage.textContent = 'Could not connect to the database. Refresh and try again.'; });
-setInterval(() => { if (!dashboard.hidden) loadRegistrations().catch(() => {}); }, 30000);
+setInterval(() => { if (!dashboard.hidden) loadRegistrations().catch(error => { document.getElementById('drawStatus').textContent = error.message || 'Could not refresh registrations and draw.'; }); }, 30000);

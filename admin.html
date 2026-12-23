@@ -20,6 +20,14 @@
           <textarea id="whatsappMessage" rows="3" maxlength="1500" placeholder="Write the message to send to parents"></textarea>
           <div class="whatsapp-actions"><button id="startWhatsAppQueue" class="admin-button primary" type="button">Start WhatsApp messages</button><button id="nextWhatsAppChat" class="admin-button primary" type="button" hidden>Open next chat</button><button id="stopWhatsAppQueue" class="admin-button" type="button" hidden>End messages</button><p id="whatsappStatus" role="status" aria-live="polite"></p></div>
         </section>
+        <section class="secret-santa-manager" aria-labelledby="drawTitle">
+          <div class="draw-heading"><div><p class="eyebrow dark">PRIVATE FAMILY LINKS</p><h3 id="drawTitle">Generate Secret Santa names</h3><p>Create one private reveal link for every child, then share it with that child’s parent on WhatsApp.</p></div><div class="draw-actions"><button id="generateDrawButton" class="admin-button primary" type="button">Generate Secret Santa names</button><button id="resetDrawButton" class="admin-button" type="button" hidden>Reset draw</button></div></div>
+          <label for="drawMessage">WhatsApp message <span>Use {childName} and {link} to insert each child’s link.</span></label>
+          <textarea id="drawMessage" rows="3">Hello! Here is {childName}'s private Secret Santa link: {link} Please keep it secret until the gift exchange. 🎁</textarea>
+          <p id="drawStatus" role="status" aria-live="polite"></p>
+          <div class="draw-links-wrap" id="drawLinksWrap" hidden><table class="draw-links-table"><thead><tr><th>CHILD</th><th>PARENT / GUARDIAN</th><th>PRIVATE LINK</th><th>SHARE</th></tr></thead><tbody id="drawRows"></tbody></table></div>
+          <p class="draw-privacy">Each link reveals only that child’s assigned recipient. Resetting the draw invalidates every link already shared.</p>
+        </section>
         <div class="editor-toolbar"><button id="addChildButton" class="admin-button primary" type="button">+ Add child</button><span>Changes save straight to the event database.</span></div>
         <form id="childEditor" class="child-editor" hidden>
           <div class="editor-heading"><div><p class="eyebrow dark">ADMIN RECORD</p><h3 id="editorTitle">Add a child</h3></div><button id="closeEditorButton" class="editor-close" type="button" aria-label="Close editor">×</button></div>

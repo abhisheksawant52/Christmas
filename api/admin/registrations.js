@@ -1,4 +1,4 @@
-const { createRegistration, updateRegistration, deleteRegistration, getRegistrations, publicDatabaseError } = require('../../lib/supabase');
+const { createRegistration, updateRegistration, deleteRegistration, getRegistrations, getSecretSantaDraw, publicDatabaseError } = require('../../lib/supabase');
 const { validSession } = require('../../lib/admin-auth');
 
 module.exports = async function handler(req, res) {
@@ -7,6 +7,10 @@ module.exports = async function handler(req, res) {
     if (req.method === 'GET') {
       const registrations = await getRegistrations();
       return res.status(200).json({ registrations });
+    }
+    if (!['DELETE', 'POST', 'PATCH'].includes(req.method)) return res.status(405).json({ error: 'Method not allowed.' });
+    if ((await getSecretSantaDraw()).length) {
+      return res.status(409).json({ error: 'Reset the current Secret Santa draw before changing the guest list. Previously shared links will stop working.' });
     }
     if (req.method === 'DELETE') {
       const id = Number(req.body?.id);
@@ -34,7 +38,6 @@ module.exports = async function handler(req, res) {
       if (!registration) return res.status(404).json({ error: 'This child record was not found. Refresh the list and try again.' });
       return res.status(200).json(registration);
     }
-    return res.status(405).json({ error: 'Method not allowed.' });
   } catch (error) {
     console.error(error.message);
     return res.status(503).json({ error: publicDatabaseError(error, 'Could not load registrations. Please try again.') });

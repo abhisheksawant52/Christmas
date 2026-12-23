@@ -77,3 +77,23 @@ td:nth-child(2){color:#542326}
 .whatsapp-actions #whatsappStatus{flex:1 1 240px;margin:0;color:#786a62;font-size:11px;line-height:1.5}
 @media(max-width:760px){.whatsapp-broadcast{margin:18px 0 4px;padding:16px 14px}.whatsapp-broadcast h3{font-size:21px}.whatsapp-actions{align-items:stretch;flex-direction:column}.whatsapp-actions .admin-button{width:100%;min-height:42px}.whatsapp-actions #whatsappStatus{flex:auto}}
 @media print{.whatsapp-broadcast{display:none!important}}
+.secret-santa-manager{display:grid;gap:12px;margin:24px 0 4px;padding:22px;border:1px solid #e7d3c7;border-left:4px solid #963a34;background:linear-gradient(135deg,#fffaf5,#f8ebe5);border-radius:5px}
+.draw-heading{display:flex;align-items:center;justify-content:space-between;gap:18px}
+.draw-heading .eyebrow{margin:0 0 4px;font-size:9px}
+.draw-heading h3{margin:0;color:#542326;font:700 23px/1.2 'Bodoni Moda',Georgia,serif}
+.draw-heading>div:first-child>p:last-child{max-width:650px;margin:7px 0 3px;color:#776b65;font-size:12px;line-height:1.65}
+.draw-actions{display:flex;gap:8px;flex-wrap:wrap;justify-content:flex-end}
+.secret-santa-manager>label{color:#3d302b;font-size:11px;font-weight:700}
+.secret-santa-manager>label span{display:block;color:#84766d;font-size:10px;font-weight:400}
+.secret-santa-manager textarea{width:100%;min-height:76px;resize:vertical;padding:11px 12px;border:1px solid #dfcec3;background:#fff;color:#382321;font:12px/1.6 var(--sans)}
+.secret-santa-manager textarea:focus{outline:2px solid #963a3428;border-color:#963a34}
+#drawStatus{margin:0;color:#786a62;font-size:11px;line-height:1.5}
+.draw-links-wrap{overflow-x:auto}
+.draw-links-table{min-width:660px}
+.draw-links-table td{vertical-align:middle}
+.draw-link{color:#963a34;font-weight:700;text-decoration:none}
+.draw-link:hover{text-decoration:underline}
+.draw-links-table button:disabled{opacity:.5;cursor:not-allowed}
+.draw-privacy{margin:0;color:#84766d;font-size:10px;line-height:1.6}
+@media(max-width:760px){.secret-santa-manager{margin:18px 0 4px;padding:16px 14px}.draw-heading{align-items:stretch;flex-direction:column}.draw-heading h3{font-size:21px}.draw-actions{justify-content:stretch;flex-direction:column}.draw-actions .admin-button{width:100%;min-height:42px}.draw-links-wrap{margin-right:-14px}}
+@media print{.secret-santa-manager{display:none!important}}
