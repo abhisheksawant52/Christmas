@@ -95,5 +95,9 @@ td:nth-child(2){color:#542326}
 .draw-link:hover{text-decoration:underline}
 .draw-links-table button:disabled{opacity:.5;cursor:not-allowed}
 .draw-privacy{margin:0;color:#84766d;font-size:10px;line-height:1.6}
+.draw-share-actions{display:flex;align-items:center;flex-wrap:wrap;gap:9px}
+.draw-share-actions #drawWhatsAppStatus{flex:1 1 270px;margin:0;color:#786a62;font-size:11px;line-height:1.5}
+.draw-share-actions .admin-button:disabled{opacity:.5;cursor:not-allowed}
 @media(max-width:760px){.secret-santa-manager{margin:18px 0 4px;padding:16px 14px}.draw-heading{align-items:stretch;flex-direction:column}.draw-heading h3{font-size:21px}.draw-actions{justify-content:stretch;flex-direction:column}.draw-actions .admin-button{width:100%;min-height:42px}.draw-links-wrap{margin-right:-14px}}
+@media(max-width:760px){.draw-share-actions{align-items:stretch;flex-direction:column}.draw-share-actions .admin-button{width:100%;min-height:42px}.draw-share-actions #drawWhatsAppStatus{flex:auto}}
 @media print{.secret-santa-manager{display:none!important}}

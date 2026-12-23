@@ -9,6 +9,9 @@ let registrations = [];
 let whatsappRecipients = [];
 let whatsappIndex = 0;
 let secretSantaDraw = [];
+let drawWhatsAppRecipients = [];
+let drawWhatsAppIndex = 0;
+let drawWhatsAppSkipped = 0;
 
 async function loadRegistrations() {
   const response = await fetch('/api/admin/registrations');
@@ -39,10 +42,12 @@ function renderSecretSantaDraw() {
   const drawLinksWrap = document.getElementById('drawLinksWrap');
   const generateDrawButton = document.getElementById('generateDrawButton');
   const resetDrawButton = document.getElementById('resetDrawButton');
+  const startDrawWhatsAppQueue = document.getElementById('startDrawWhatsAppQueue');
   drawRows.replaceChildren();
   const assignments = new Map(secretSantaDraw.map(item => [String(item.giverRegistrationId), item]));
   const drawOutOfSync = secretSantaDraw.length > 0 &&
     (secretSantaDraw.length !== registrations.length || registrations.some(item => !assignments.has(String(item.id))));
+  const validPhoneCount = registrations.filter(item => /^[6-9]\d{9}$/.test(String(item.whatsapp || '').replace(/\D/g, ''))).length;
   registrations.forEach(item => {
     const assignment = assignments.get(String(item.id));
     if (!assignment) return;
@@ -68,9 +73,7 @@ function renderSecretSantaDraw() {
     shareButton.setAttribute('aria-label', `Share ${item.childName}'s Secret Santa link on WhatsApp`);
     shareButton.addEventListener('click', () => {
       const phone = String(item.whatsapp).replace(/\D/g, '');
-      const message = document.getElementById('drawMessage').value
-        .replaceAll('{childName}', item.childName)
-        .replaceAll('{link}', link);
+      const message = drawWhatsAppMessage(item, link);
       window.open(`https://wa.me/91${phone}?text=${encodeURIComponent(message)}`, '_blank', 'noopener,noreferrer');
     });
     const copyButton = document.createElement('button');
@@ -91,6 +94,7 @@ function renderSecretSantaDraw() {
     drawRows.append(row);
   });
   const isDrawReady = secretSantaDraw.length > 0;
+  startDrawWhatsAppQueue.disabled = !isDrawReady || drawOutOfSync || validPhoneCount === 0;
   generateDrawButton.hidden = isDrawReady;
   resetDrawButton.hidden = !isDrawReady;
   drawLinksWrap.hidden = !isDrawReady;
@@ -101,6 +105,50 @@ function renderSecretSantaDraw() {
   } else {
     document.getElementById('drawStatus').textContent = 'No draw has been generated yet.';
   }
+  if (!drawWhatsAppRecipients.length) {
+    document.getElementById('drawWhatsAppStatus').textContent = !isDrawReady
+      ? 'Generate the draw first. WhatsApp opens one chat at a time; review and send each message yourself.'
+      : validPhoneCount
+        ? `Ready to share ${validPhoneCount} individual link${validPhoneCount === 1 ? '' : 's'} on WhatsApp. Children sharing a parent number receive separate messages.`
+        : 'No valid parent mobile numbers are available to share links.';
+  }
+}
+function drawWhatsAppMessage(item, link) {
+  const template = document.getElementById('drawMessage').value.trim() ||
+    'Hello! Here is {childName}’s private Secret Santa link: {link}';
+  const message = template
+    .replaceAll('{childName}', item.childName)
+    .replaceAll('{link}', link);
+  return template.includes('{link}') ? message : `${message}\n${link}`;
+}
+function openNextDrawWhatsAppChat() {
+  if (drawWhatsAppIndex >= drawWhatsAppRecipients.length) {
+    const skippedMessage = drawWhatsAppSkipped
+      ? ` ${drawWhatsAppSkipped} child${drawWhatsAppSkipped === 1 ? ' has' : 'ren have'} no valid parent number and were skipped.`
+      : '';
+    document.getElementById('drawWhatsAppStatus').textContent =
+      `Opened all ${drawWhatsAppRecipients.length} parent chats. Review and send the messages in WhatsApp.${skippedMessage}`;
+    finishDrawWhatsAppQueue();
+    return;
+  }
+  const recipient = drawWhatsAppRecipients[drawWhatsAppIndex];
+  const message = drawWhatsAppMessage(recipient, recipient.link);
+  window.open(`https://wa.me/91${recipient.phone}?text=${encodeURIComponent(message)}`, '_blank', 'noopener,noreferrer');
+  drawWhatsAppIndex += 1;
+  document.getElementById('drawWhatsAppStatus').textContent =
+    `Opened chat ${drawWhatsAppIndex} of ${drawWhatsAppRecipients.length} for ${recipient.childName}. Review and send it, then open the next chat.`;
+  document.getElementById('nextDrawWhatsAppChat').textContent =
+    drawWhatsAppIndex < drawWhatsAppRecipients.length
+      ? `Open next parent chat (${drawWhatsAppIndex + 1}/${drawWhatsAppRecipients.length})`
+      : 'Finish sharing';
+}
+function finishDrawWhatsAppQueue() {
+  drawWhatsAppRecipients = [];
+  drawWhatsAppIndex = 0;
+  drawWhatsAppSkipped = 0;
+  document.getElementById('startDrawWhatsAppQueue').hidden = false;
+  document.getElementById('nextDrawWhatsAppChat').hidden = true;
+  document.getElementById('stopDrawWhatsAppQueue').hidden = true;
 }
 function cell(row, value) {
   const td = document.createElement('td');
@@ -206,6 +254,7 @@ document.getElementById('generateDrawButton').addEventListener('click', async ev
     const result = await response.json();
     if (!response.ok) throw new Error(result.error || 'Could not create the draw.');
     secretSantaDraw = result.draw;
+    finishDrawWhatsAppQueue();
     renderSecretSantaDraw();
   } catch (error) {
     document.getElementById('drawStatus').textContent = error.message || 'Could not create the draw. Please try again.';
@@ -222,6 +271,7 @@ document.getElementById('resetDrawButton').addEventListener('click', async event
     const response = await fetch('/api/admin/draw', { method: 'DELETE' });
     const result = await response.json();
     if (!response.ok) throw new Error(result.error || 'Could not reset the draw.');
+    finishDrawWhatsAppQueue();
     secretSantaDraw = [];
     renderSecretSantaDraw();
     document.getElementById('drawStatus').textContent = 'Draw reset. Previously shared links are invalid.';
@@ -230,6 +280,46 @@ document.getElementById('resetDrawButton').addEventListener('click', async event
   } finally {
     button.disabled = false;
   }
+});
+document.getElementById('startDrawWhatsAppQueue').addEventListener('click', () => {
+  const assignments = new Map(secretSantaDraw.map(item => [String(item.giverRegistrationId), item]));
+  const isDrawOutOfSync = secretSantaDraw.length !== registrations.length ||
+    registrations.some(item => !assignments.has(String(item.id)));
+  if (!secretSantaDraw.length || isDrawOutOfSync) {
+    document.getElementById('drawWhatsAppStatus').textContent = 'Generate a draw that matches the current guest list before sharing.';
+    return;
+  }
+  drawWhatsAppRecipients = [];
+  drawWhatsAppSkipped = 0;
+  registrations.forEach(item => {
+    const phone = String(item.whatsapp || '').replace(/\D/g, '');
+    const assignment = assignments.get(String(item.id));
+    if (!/^[6-9]\d{9}$/.test(phone) || !assignment) {
+      drawWhatsAppSkipped += 1;
+      return;
+    }
+    drawWhatsAppRecipients.push({
+      childName: item.childName,
+      phone,
+      link: `${window.location.origin}/santa.html?token=${encodeURIComponent(assignment.token)}`
+    });
+  });
+  if (!drawWhatsAppRecipients.length) {
+    document.getElementById('drawWhatsAppStatus').textContent = 'No valid parent mobile numbers are available to share links.';
+    return;
+  }
+  document.getElementById('startDrawWhatsAppQueue').hidden = true;
+  document.getElementById('nextDrawWhatsAppChat').hidden = false;
+  document.getElementById('stopDrawWhatsAppQueue').hidden = false;
+  openNextDrawWhatsAppChat();
+});
+document.getElementById('nextDrawWhatsAppChat').addEventListener('click', openNextDrawWhatsAppChat);
+document.getElementById('stopDrawWhatsAppQueue').addEventListener('click', () => {
+  const openedCount = drawWhatsAppIndex;
+  const totalCount = drawWhatsAppRecipients.length;
+  finishDrawWhatsAppQueue();
+  document.getElementById('drawWhatsAppStatus').textContent =
+    `Sharing ended. Opened ${openedCount} of ${totalCount} parent chats; any opened drafts still need to be sent in WhatsApp.`;
 });
 document.getElementById('addChildButton').addEventListener('click', () => openEditor());
 const whatsappMessage = document.getElementById('whatsappMessage');
