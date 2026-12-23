@@ -89,11 +89,15 @@ td:nth-child(2){color:#542326}
 .secret-santa-manager textarea:focus{outline:2px solid #963a3428;border-color:#963a34}
 #drawStatus{margin:0;color:#786a62;font-size:11px;line-height:1.5}
 .draw-links-wrap{overflow-x:auto}
-.draw-links-table{min-width:660px}
+.draw-links-table{min-width:780px}
 .draw-links-table td{vertical-align:middle}
 .draw-link{color:#963a34;font-weight:700;text-decoration:none}
 .draw-link:hover{text-decoration:underline}
 .draw-links-table button:disabled{opacity:.5;cursor:not-allowed}
+.draw-share-status{display:block;width:max-content;margin:0 0 5px;padding:4px 7px;border-radius:20px;font-size:9px;font-weight:800;white-space:nowrap}
+.draw-share-status.is-pending{background:#fff1df;color:#8a591e}
+.draw-share-status.is-shared{background:#e8f3e8;color:#28613c}
+.draw-status-button{white-space:nowrap}
 .draw-privacy{margin:0;color:#84766d;font-size:10px;line-height:1.6}
 .draw-share-actions{display:flex;align-items:center;flex-wrap:wrap;gap:9px}
 .draw-share-actions #drawWhatsAppStatus{flex:1 1 270px;margin:0;color:#786a62;font-size:11px;line-height:1.5}

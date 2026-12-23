@@ -1,5 +1,5 @@
 const crypto = require('node:crypto');
-const { getRegistrations, getSecretSantaDraw, createSecretSantaDraw, deleteSecretSantaDraw, publicDatabaseError } = require('../../lib/supabase');
+const { getRegistrations, getSecretSantaDraw, createSecretSantaDraw, updateSecretSantaShareStatus, deleteSecretSantaDraw, publicDatabaseError } = require('../../lib/supabase');
 const { validSession } = require('../../lib/admin-auth');
 
 function randomDerangement(registrations) {
@@ -13,7 +13,7 @@ function randomDerangement(registrations) {
 }
 
 function drawForAdmin(rows) {
-  return rows.map(row => ({ giverRegistrationId: row.giver_registration_id, token: row.token, recipientName: row.recipient_name, recipientWing: row.recipient_wing, recipientFlatNumber: row.recipient_flat_number, createdAt: row.created_at }));
+  return rows.map(row => ({ giverRegistrationId: row.giver_registration_id, token: row.token, recipientName: row.recipient_name, recipientWing: row.recipient_wing, recipientFlatNumber: row.recipient_flat_number, createdAt: row.created_at, sharedAt: row.shared_at }));
 }
 
 module.exports = async function handler(req, res) {
@@ -25,6 +25,16 @@ module.exports = async function handler(req, res) {
     }
     if (req.method === 'GET') {
       return res.status(200).json({ draw: drawForAdmin(await getSecretSantaDraw()) });
+    }
+    if (req.method === 'PATCH') {
+      const giverRegistrationId = String(req.body?.giverRegistrationId || '').trim();
+      const shared = req.body?.shared;
+      if (!/^[1-9]\d*$/.test(giverRegistrationId) || typeof shared !== 'boolean') {
+        return res.status(400).json({ error: 'Choose a valid child and sharing status.' });
+      }
+      const updated = await updateSecretSantaShareStatus(giverRegistrationId, shared ? new Date().toISOString() : null);
+      if (!updated) return res.status(404).json({ error: 'This draw link was not found. Refresh the list and try again.' });
+      return res.status(200).json({ giverRegistrationId: updated.giver_registration_id, sharedAt: updated.shared_at });
     }
     if (req.method !== 'POST') return res.status(405).json({ error: 'Method not allowed.' });
     const existing = await getSecretSantaDraw();

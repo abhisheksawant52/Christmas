@@ -15,6 +15,7 @@ const routes = {
   'PATCH /api/admin/registrations': require('./api/admin/registrations'),
   'GET /api/admin/draw': require('./api/admin/draw'),
   'POST /api/admin/draw': require('./api/admin/draw'),
+  'PATCH /api/admin/draw': require('./api/admin/draw'),
   'DELETE /api/admin/draw': require('./api/admin/draw'),
   'GET /api/draw': require('./api/draw')
 };

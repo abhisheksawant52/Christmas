@@ -47,7 +47,11 @@ function renderSecretSantaDraw() {
   const assignments = new Map(secretSantaDraw.map(item => [String(item.giverRegistrationId), item]));
   const drawOutOfSync = secretSantaDraw.length > 0 &&
     (secretSantaDraw.length !== registrations.length || registrations.some(item => !assignments.has(String(item.id))));
-  const validPhoneCount = registrations.filter(item => /^[6-9]\d{9}$/.test(String(item.whatsapp || '').replace(/\D/g, ''))).length;
+  const pendingRegistrations = registrations.filter(item => {
+    const assignment = assignments.get(String(item.id));
+    return assignment && !assignment.sharedAt;
+  });
+  const pendingWithValidPhone = pendingRegistrations.filter(item => parentPhoneDigits(item.whatsapp));
   registrations.forEach(item => {
     const assignment = assignments.get(String(item.id));
     if (!assignment) return;
@@ -69,10 +73,10 @@ function renderSecretSantaDraw() {
     shareButton.type = 'button';
     shareButton.className = 'row-edit';
     shareButton.textContent = 'Share on WhatsApp';
-    shareButton.disabled = drawOutOfSync || !/^[6-9]\d{9}$/.test(String(item.whatsapp || '').replace(/\D/g, ''));
+    shareButton.disabled = drawOutOfSync || !parentPhoneDigits(item.whatsapp);
     shareButton.setAttribute('aria-label', `Share ${item.childName}'s Secret Santa link on WhatsApp`);
     shareButton.addEventListener('click', () => {
-      const phone = String(item.whatsapp).replace(/\D/g, '');
+      const phone = parentPhoneDigits(item.whatsapp);
       const message = drawWhatsAppMessage(item, link);
       window.open(`https://wa.me/91${phone}?text=${encodeURIComponent(message)}`, '_blank', 'noopener,noreferrer');
     });
@@ -90,27 +94,87 @@ function renderSecretSantaDraw() {
       }
     });
     actionCell.append(shareButton, copyButton);
+
+    const statusCell = document.createElement('td');
+    const statusBadge = document.createElement('span');
+    statusBadge.className = assignment.sharedAt ? 'draw-share-status is-shared' : 'draw-share-status is-pending';
+    if (assignment.sharedAt) {
+      const sharedAt = new Date(assignment.sharedAt);
+      statusBadge.textContent = Number.isNaN(sharedAt.getTime())
+        ? 'Shared'
+        : `Shared · ${new Intl.DateTimeFormat('en-IN', { day: '2-digit', month: 'short', hour: 'numeric', minute: '2-digit' }).format(sharedAt)}`;
+    } else {
+      statusBadge.textContent = 'Not shared';
+    }
+    const statusButton = document.createElement('button');
+    statusButton.type = 'button';
+    statusButton.className = 'row-edit draw-status-button';
+    statusButton.textContent = assignment.sharedAt ? 'Mark to resend' : 'Mark shared';
+    statusButton.disabled = drawOutOfSync;
+    statusButton.setAttribute('aria-label', assignment.sharedAt
+      ? `Mark ${item.childName}'s link to resend`
+      : `Mark ${item.childName}'s link as shared`);
+    statusButton.addEventListener('click', () => updateDrawShareStatus(item, !assignment.sharedAt, statusButton));
+    statusCell.append(statusBadge, statusButton);
+
+    row.append(statusCell);
     row.append(actionCell);
     drawRows.append(row);
   });
   const isDrawReady = secretSantaDraw.length > 0;
-  startDrawWhatsAppQueue.disabled = !isDrawReady || drawOutOfSync || validPhoneCount === 0;
+  startDrawWhatsAppQueue.disabled = !isDrawReady || drawOutOfSync || pendingWithValidPhone.length === 0;
   generateDrawButton.hidden = isDrawReady;
   resetDrawButton.hidden = !isDrawReady;
   drawLinksWrap.hidden = !isDrawReady;
   if (drawOutOfSync) {
     document.getElementById('drawStatus').textContent = 'The draw does not match the current guest list. Reset it and generate a new draw before sharing links.';
   } else if (isDrawReady) {
-    document.getElementById('drawStatus').textContent = `Private links are ready for ${secretSantaDraw.length} ${secretSantaDraw.length === 1 ? 'child' : 'children'}.`;
+    const sharedCount = secretSantaDraw.filter(item => item.sharedAt).length;
+    document.getElementById('drawStatus').textContent = `Private links are ready. ${sharedCount} of ${secretSantaDraw.length} marked shared.`;
   } else {
     document.getElementById('drawStatus').textContent = 'No draw has been generated yet.';
   }
   if (!drawWhatsAppRecipients.length) {
     document.getElementById('drawWhatsAppStatus').textContent = !isDrawReady
       ? 'Generate the draw first. WhatsApp opens one chat at a time; review and send each message yourself.'
-      : validPhoneCount
-        ? `Ready to share ${validPhoneCount} individual link${validPhoneCount === 1 ? '' : 's'} on WhatsApp. Children sharing a parent number receive separate messages.`
-        : 'No valid parent mobile numbers are available to share links.';
+      : drawOutOfSync
+        ? 'Reset and regenerate the draw before sharing links.'
+        : pendingRegistrations.length === 0
+          ? 'All links are marked shared. Mark one “Mark to resend” to add it back to the queue.'
+          : pendingWithValidPhone.length
+            ? `${pendingWithValidPhone.length} pending link${pendingWithValidPhone.length === 1 ? '' : 's'} ready for WhatsApp. Children sharing a parent number receive separate messages.`
+            : 'Pending links exist, but no valid parent mobile numbers are available.';
+  }
+}
+function parentPhoneDigits(value) {
+  const digits = String(value || '').replace(/\D/g, '');
+  return /^[6-9]\d{9}$/.test(digits) ? digits : '';
+}
+async function updateDrawShareStatus(item, shared, button) {
+  button.disabled = true;
+  const message = document.getElementById('drawStatus');
+  message.textContent = `Saving ${item.childName}'s sharing status…`;
+  try {
+    const response = await fetch('/api/admin/draw', {
+      method: 'PATCH',
+      headers: { 'Content-Type': 'application/json' },
+      body: JSON.stringify({ giverRegistrationId: String(item.id), shared })
+    });
+    const result = await response.json();
+    if (!response.ok) throw new Error(result.error || 'Could not save this sharing status.');
+    secretSantaDraw = secretSantaDraw.map(assignment =>
+      String(assignment.giverRegistrationId) === String(item.id)
+        ? { ...assignment, sharedAt: result.sharedAt }
+        : assignment
+    );
+    renderSecretSantaDraw();
+    message.textContent = shared
+      ? `Marked ${item.childName}'s link as shared.`
+      : `Marked ${item.childName}'s link to resend.`;
+  } catch (error) {
+    message.textContent = error.message || 'Could not save this sharing status.';
+  } finally {
+    button.disabled = false;
   }
 }
 function drawWhatsAppMessage(item, link) {
@@ -263,7 +327,7 @@ document.getElementById('generateDrawButton').addEventListener('click', async ev
   }
 });
 document.getElementById('resetDrawButton').addEventListener('click', async event => {
-  if (!window.confirm('Reset this Secret Santa draw? All links already shared with parents will stop working. This cannot be undone.')) return;
+  if (!window.confirm('Reset this Secret Santa draw? All shared links will stop working and the sharing checklist will be cleared. This cannot be undone.')) return;
   const button = event.currentTarget;
   button.disabled = true;
   document.getElementById('drawStatus').textContent = 'Resetting the draw…';
@@ -292,9 +356,10 @@ document.getElementById('startDrawWhatsAppQueue').addEventListener('click', () =
   drawWhatsAppRecipients = [];
   drawWhatsAppSkipped = 0;
   registrations.forEach(item => {
-    const phone = String(item.whatsapp || '').replace(/\D/g, '');
     const assignment = assignments.get(String(item.id));
-    if (!/^[6-9]\d{9}$/.test(phone) || !assignment) {
+    if (!assignment || assignment.sharedAt) return;
+    const phone = parentPhoneDigits(item.whatsapp);
+    if (!phone) {
       drawWhatsAppSkipped += 1;
       return;
     }
@@ -305,7 +370,9 @@ document.getElementById('startDrawWhatsAppQueue').addEventListener('click', () =
     });
   });
   if (!drawWhatsAppRecipients.length) {
-    document.getElementById('drawWhatsAppStatus').textContent = 'No valid parent mobile numbers are available to share links.';
+    document.getElementById('drawWhatsAppStatus').textContent = drawWhatsAppSkipped
+      ? 'Pending links have no valid parent mobile numbers.'
+      : 'All links are marked shared. Mark one to resend to add it back to the queue.';
     return;
   }
   document.getElementById('startDrawWhatsAppQueue').hidden = true;
