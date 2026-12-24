@@ -17,6 +17,9 @@
 .reveal-button{animation:reveal-button-glow 2.4s ease-in-out infinite}
 .reveal-button-star{animation:reveal-button-twinkle 1.8s ease-in-out infinite}
 .reveal-button-star:last-child{animation-delay:.9s}
+.confetti-burst{position:fixed;inset:0;z-index:10;overflow:hidden;pointer-events:none}
+.confetti-piece{position:absolute;top:50%;left:50%;width:8px;height:13px;border-radius:1px;background:var(--confetti-color);opacity:0;animation:confetti-burst 1.5s cubic-bezier(.15,.7,.25,1) var(--confetti-delay) both}
+.confetti-piece-round{width:7px;height:7px;border-radius:50%}
 
 @keyframes reveal-button-glow{
   0%,100%{box-shadow:0 6px 18px #963a3433}
@@ -25,6 +28,11 @@
 @keyframes reveal-button-twinkle{
   0%,100%{opacity:.65;transform:scale(.8) rotate(-12deg)}
   50%{opacity:1;transform:scale(1.18) rotate(12deg)}
+}
+@keyframes confetti-burst{
+  0%{opacity:0;transform:translate(-50%,-50%) scale(.4) rotate(0)}
+  8%{opacity:1}
+  100%{opacity:0;transform:translate(calc(-50% + var(--confetti-x)),calc(-50% + var(--confetti-y))) rotate(var(--confetti-rotation))}
 }
 
 @keyframes chit-enter{
@@ -59,7 +67,7 @@
 @media(prefers-reduced-motion:reduce){
   .chit-card,.gift-icon,.gift-icon::before,.gift-icon::after,
   .reveal:not([hidden]),.reveal:not([hidden]) h2,.santa-figure,.santa-star,
-  .reveal-button,.reveal-button-star,.secret-confirm-message:not([hidden]){
+  .reveal-button,.reveal-button-star,.secret-confirm-message:not([hidden]),.confetti-piece{
     animation:none!important;
     filter:none!important;
     opacity:1!important;

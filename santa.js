@@ -2,9 +2,33 @@ const chitMessage = document.getElementById('chitMessage');
 const reveal = document.getElementById('reveal');
 const revealButton = document.getElementById('revealButton');
 const revealAudio = document.getElementById('revealAudio');
+const confettiBurst = document.getElementById('confettiBurst');
 const secretConfirmButton = document.getElementById('secretConfirmButton');
 const secretConfirmMessage = document.getElementById('secretConfirmMessage');
 const token = new URLSearchParams(window.location.search).get('token') || '';
+const confettiColors = ['#963a34', '#b28139', '#d9aa54', '#426d4d', '#f1d5a0'];
+
+function playConfettiBurst() {
+  if (window.matchMedia('(prefers-reduced-motion: reduce)').matches) return;
+  const fragment = document.createDocumentFragment();
+  const pieceCount = 36;
+
+  for (let index = 0; index < pieceCount; index += 1) {
+    const piece = document.createElement('span');
+    const angle = (index / pieceCount) * Math.PI * 2;
+    const distance = 90 + Math.random() * 170;
+    piece.className = index % 4 === 0 ? 'confetti-piece confetti-piece-round' : 'confetti-piece';
+    piece.style.setProperty('--confetti-x', `${Math.cos(angle) * distance}px`);
+    piece.style.setProperty('--confetti-y', `${Math.sin(angle) * distance}px`);
+    piece.style.setProperty('--confetti-rotation', `${Math.random() * 720 - 360}deg`);
+    piece.style.setProperty('--confetti-delay', `${Math.random() * 100}ms`);
+    piece.style.setProperty('--confetti-color', confettiColors[index % confettiColors.length]);
+    fragment.appendChild(piece);
+  }
+
+  confettiBurst.replaceChildren(fragment);
+  window.setTimeout(() => confettiBurst.replaceChildren(), 1800);
+}
 
 function playRevealAudio() {
   try {
@@ -41,6 +65,7 @@ async function openChit() {
       Number.isInteger(result.age) && result.age >= 1 ? `Age ${result.age}` : 'Age unavailable';
     document.getElementById('recipientHome').textContent = `Godrej Nest · ${result.wing}-${result.flatNumber}`;
     reveal.hidden = false;
+    playConfettiBurst();
     document.getElementById('chitTitle').textContent = 'The secret is revealed!';
     revealButton.hidden = true;
     chitMessage.textContent = 'Your child’s Secret Santa name is ready! Starting the jingle-bell tone…';

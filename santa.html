@@ -30,6 +30,7 @@
     <p id="chitMessage" class="chit-message" role="status" aria-live="polite">Tap below when you’re ready to reveal the Secret Santa name.</p>
     <button class="reveal-button" id="revealButton" type="button" aria-controls="reveal" hidden><span class="reveal-button-star" aria-hidden="true">✦</span><span>Open your Secret Santa surprise</span><span class="reveal-button-star" aria-hidden="true">✦</span></button>
     <audio id="revealAudio" src="secret-santa-jingle-bells.mp3" preload="none" loop></audio>
+    <div class="confetti-burst" id="confettiBurst" aria-hidden="true"></div>
     <section id="reveal" class="reveal" hidden aria-live="polite">
       <p>Your child is bringing a gift for</p>
       <h2 id="recipientName"></h2>
