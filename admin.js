@@ -43,12 +43,15 @@ async function loadSecretSantaDraw() {
 function renderSecretSantaDrawHistory() {
   const section = document.getElementById('drawHistorySection');
   const container = document.getElementById('drawHistory');
+  document.getElementById('drawHistoryStatus').textContent = '';
   container.replaceChildren();
   section.hidden = secretSantaDrawHistory.length === 0;
   secretSantaDrawHistory.forEach((snapshot, index) => {
     const assignments = Array.isArray(snapshot.assignments) ? snapshot.assignments : [];
+    const entry = document.createElement('div');
+    entry.className = 'draw-history-entry';
     const details = document.createElement('details');
-    details.className = 'draw-history-entry';
+    details.className = 'draw-history-details';
     details.open = index === 0;
     const summary = document.createElement('summary');
     const resetAt = new Date(snapshot.resetAt);
@@ -82,8 +85,33 @@ function renderSecretSantaDrawHistory() {
     });
     table.append(body);
     details.append(table);
-    container.append(details);
+    const deleteButton = document.createElement('button');
+    deleteButton.className = 'admin-button draw-history-delete';
+    deleteButton.type = 'button';
+    deleteButton.textContent = 'Delete';
+    deleteButton.setAttribute('aria-label', `Delete ${resetLabel} history`);
+    deleteButton.disabled = snapshot.id == null;
+    deleteButton.addEventListener('click', () => deleteSecretSantaDrawHistory(snapshot.id, resetLabel, deleteButton));
+    entry.append(details, deleteButton);
+    container.append(entry);
   });
+}
+async function deleteSecretSantaDrawHistory(historyId, resetLabel, button) {
+  if (!window.confirm(`Delete this archived draw from ${resetLabel}? This permanently removes its saved assignment names and sharing status. The current draw and other history entries will not be affected.`)) return;
+  const status = document.getElementById('drawHistoryStatus');
+  button.disabled = true;
+  status.textContent = 'Deleting the selected draw history…';
+  try {
+    const response = await fetch(`/api/admin/draw?historyId=${encodeURIComponent(historyId)}`, { method: 'DELETE' });
+    const result = await response.json();
+    if (!response.ok) throw new Error(result.error || 'Could not delete the selected draw history.');
+    secretSantaDrawHistory = secretSantaDrawHistory.filter(snapshot => String(snapshot.id) !== String(historyId));
+    renderSecretSantaDrawHistory();
+    status.textContent = 'The selected previous draw history was deleted.';
+  } catch (error) {
+    status.textContent = error.message || 'Could not delete the selected draw history. Please try again.';
+    button.disabled = false;
+  }
 }
 function renderSecretSantaDraw() {
   const drawRows = document.getElementById('drawRows');

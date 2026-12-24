@@ -1,5 +1,5 @@
 const crypto = require('node:crypto');
-const { getRegistrations, getSecretSantaDraw, getSecretSantaDrawHistory, createSecretSantaDraw, updateSecretSantaShareStatus, resetSecretSantaDraw, publicDatabaseError } = require('../../lib/supabase');
+const { getRegistrations, getSecretSantaDraw, getSecretSantaDrawHistory, createSecretSantaDraw, updateSecretSantaShareStatus, deleteSecretSantaDrawHistory, resetSecretSantaDraw, publicDatabaseError } = require('../../lib/supabase');
 const { validSession } = require('../../lib/admin-auth');
 
 function randomDerangement(registrations) {
@@ -20,6 +20,15 @@ module.exports = async function handler(req, res) {
   if (!validSession(req)) return res.status(401).json({ error: 'Please sign in again.' });
   try {
     if (req.method === 'DELETE') {
+      if (req.query?.historyId !== undefined) {
+        const historyId = String(req.query.historyId).trim();
+        if (!/^[1-9]\d*$/.test(historyId)) {
+          return res.status(400).json({ error: 'Choose a valid previous draw history entry.' });
+        }
+        const deleted = await deleteSecretSantaDrawHistory(historyId);
+        if (!deleted) return res.status(404).json({ error: 'This previous draw history entry was not found. Refresh the list and try again.' });
+        return res.status(200).json({ deleted: true, historyId });
+      }
       const history = await resetSecretSantaDraw();
       return res.status(200).json({ reset: true, history });
     }
@@ -54,6 +63,6 @@ module.exports = async function handler(req, res) {
     return res.status(201).json({ draw: drawForAdmin(draw) });
   } catch (error) {
     console.error(error.message);
-    return res.status(503).json({ error: publicDatabaseError(error, 'Could not create or load the Secret Santa draw. Please check the draw table setup.') });
+    return res.status(503).json({ error: publicDatabaseError(error, 'Could not complete the Secret Santa draw request. Please try again.') });
   }
 };
