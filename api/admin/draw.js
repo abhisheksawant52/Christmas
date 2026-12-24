@@ -1,5 +1,5 @@
 const crypto = require('node:crypto');
-const { getRegistrations, getSecretSantaDraw, createSecretSantaDraw, updateSecretSantaShareStatus, deleteSecretSantaDraw, publicDatabaseError } = require('../../lib/supabase');
+const { getRegistrations, getSecretSantaDraw, getSecretSantaDrawHistory, createSecretSantaDraw, updateSecretSantaShareStatus, resetSecretSantaDraw, publicDatabaseError } = require('../../lib/supabase');
 const { validSession } = require('../../lib/admin-auth');
 
 function randomDerangement(registrations) {
@@ -20,11 +20,12 @@ module.exports = async function handler(req, res) {
   if (!validSession(req)) return res.status(401).json({ error: 'Please sign in again.' });
   try {
     if (req.method === 'DELETE') {
-      await deleteSecretSantaDraw();
-      return res.status(200).json({ reset: true });
+      const history = await resetSecretSantaDraw();
+      return res.status(200).json({ reset: true, history });
     }
     if (req.method === 'GET') {
-      return res.status(200).json({ draw: drawForAdmin(await getSecretSantaDraw()) });
+      const [draw, history] = await Promise.all([getSecretSantaDraw(), getSecretSantaDrawHistory()]);
+      return res.status(200).json({ draw: drawForAdmin(draw), history });
     }
     if (req.method === 'PATCH') {
       const giverRegistrationId = String(req.body?.giverRegistrationId || '').trim();

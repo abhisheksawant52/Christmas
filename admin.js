@@ -9,6 +9,7 @@ let registrations = [];
 let whatsappRecipients = [];
 let whatsappIndex = 0;
 let secretSantaDraw = [];
+let secretSantaDrawHistory = [];
 let drawWhatsAppRecipients = [];
 let drawWhatsAppIndex = 0;
 let drawWhatsAppSkipped = 0;
@@ -34,8 +35,55 @@ async function loadSecretSantaDraw() {
   const result = await response.json();
   if (!response.ok) throw new Error(result.error || 'Could not load the Secret Santa draw.');
   secretSantaDraw = result.draw;
+  secretSantaDrawHistory = result.history;
   renderSecretSantaDraw();
+  renderSecretSantaDrawHistory();
   return true;
+}
+function renderSecretSantaDrawHistory() {
+  const section = document.getElementById('drawHistorySection');
+  const container = document.getElementById('drawHistory');
+  container.replaceChildren();
+  section.hidden = secretSantaDrawHistory.length === 0;
+  secretSantaDrawHistory.forEach((snapshot, index) => {
+    const assignments = Array.isArray(snapshot.assignments) ? snapshot.assignments : [];
+    const details = document.createElement('details');
+    details.className = 'draw-history-entry';
+    details.open = index === 0;
+    const summary = document.createElement('summary');
+    const resetAt = new Date(snapshot.resetAt);
+    const resetLabel = Number.isNaN(resetAt.getTime())
+      ? 'Previous draw'
+      : `Reset ${new Intl.DateTimeFormat('en-IN', { day: '2-digit', month: 'short', year: 'numeric', hour: 'numeric', minute: '2-digit' }).format(resetAt)}`;
+    const sharedCount = assignments.filter(item => item.sharedAt).length;
+    summary.textContent = `${resetLabel} · ${sharedCount} of ${assignments.length} links marked shared`;
+    details.append(summary);
+
+    const table = document.createElement('table');
+    table.className = 'draw-history-table';
+    const head = document.createElement('thead');
+    const headingRow = document.createElement('tr');
+    ['CHILD', 'ASSIGNED TO', 'WHATSAPP STATUS'].forEach(label => {
+      const heading = document.createElement('th');
+      heading.textContent = label;
+      headingRow.append(heading);
+    });
+    head.append(headingRow);
+    table.append(head);
+    const body = document.createElement('tbody');
+    assignments.forEach(item => {
+      const row = document.createElement('tr');
+      [item.giverName, item.recipientName, item.sharedAt ? 'Marked shared' : 'Not marked shared'].forEach(value => {
+        const cell = document.createElement('td');
+        cell.textContent = value || '—';
+        row.append(cell);
+      });
+      body.append(row);
+    });
+    table.append(body);
+    details.append(table);
+    container.append(details);
+  });
 }
 function renderSecretSantaDraw() {
   const drawRows = document.getElementById('drawRows');
@@ -336,7 +384,7 @@ document.getElementById('generateDrawButton').addEventListener('click', async ev
   }
 });
 document.getElementById('resetDrawButton').addEventListener('click', async event => {
-  if (!window.confirm('Reset this Secret Santa draw? All shared links will stop working and the sharing checklist will be cleared. This cannot be undone.')) return;
+  if (!window.confirm('Reset this Secret Santa draw? All links will stop working. The assignment names and sharing status will be saved in private admin history.')) return;
   const button = event.currentTarget;
   button.disabled = true;
   document.getElementById('drawStatus').textContent = 'Resetting the draw…';
@@ -346,8 +394,12 @@ document.getElementById('resetDrawButton').addEventListener('click', async event
     if (!response.ok) throw new Error(result.error || 'Could not reset the draw.');
     finishDrawWhatsAppQueue();
     secretSantaDraw = [];
+    if (result.history) secretSantaDrawHistory = [result.history, ...secretSantaDrawHistory];
     renderSecretSantaDraw();
-    document.getElementById('drawStatus').textContent = 'Draw reset. Previously shared links are invalid.';
+    renderSecretSantaDrawHistory();
+    document.getElementById('drawStatus').textContent = result.history
+      ? 'Draw reset. Previously shared links are invalid; assignment details are saved in private history below.'
+      : 'Draw reset. Previously shared links are invalid.';
   } catch (error) {
     document.getElementById('drawStatus').textContent = error.message || 'Could not reset the draw. Please try again.';
   } finally {
