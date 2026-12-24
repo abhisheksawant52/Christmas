@@ -20,6 +20,7 @@ create table if not exists public.christmas_secret_santa_draw_history (
   assignments jsonb not null
 );
 alter table public.christmas_secret_santa_draw_history enable row level security;
+grant select on table public.christmas_secret_santa_draw_history to service_role;
 
 create or replace function public.reset_christmas_secret_santa_draw()
 returns jsonb
