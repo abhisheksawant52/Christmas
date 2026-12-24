@@ -103,7 +103,8 @@ begin
     returning id into history_id;
   end if;
 
-  delete from public.christmas_secret_santa_draw;
+  delete from public.christmas_secret_santa_draw
+  where giver_registration_id is not null;
 
   if history_id is null then
     return null;
