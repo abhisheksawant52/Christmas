@@ -28,7 +28,8 @@
     <p class="eyebrow">A LITTLE CHRISTMAS SURPRISE</p>
     <h1 id="chitTitle">Your Secret Santa <em>chit.</em></h1>
     <p id="chitMessage" class="chit-message" role="status" aria-live="polite">Tap below when you’re ready to reveal the Secret Santa name.</p>
-    <button class="reveal-button" id="revealButton" type="button" aria-controls="reveal"><span class="reveal-button-star" aria-hidden="true">✦</span><span>Open your Secret Santa surprise</span><span class="reveal-button-star" aria-hidden="true">✦</span></button>
+    <button class="reveal-button" id="revealButton" type="button" aria-controls="reveal" hidden><span class="reveal-button-star" aria-hidden="true">✦</span><span>Open your Secret Santa surprise</span><span class="reveal-button-star" aria-hidden="true">✦</span></button>
+    <label class="reveal-sound-option" id="revealSoundOption" hidden><input id="playRevealSound" type="checkbox" checked><span>Play a gentle reveal chime</span></label>
     <section id="reveal" class="reveal" hidden aria-live="polite">
       <p>Your child is bringing a gift for</p>
       <h2 id="recipientName"></h2>
