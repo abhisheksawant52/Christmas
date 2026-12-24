@@ -79,6 +79,7 @@ function renderSecretSantaDraw() {
       const phone = parentPhoneDigits(item.whatsapp);
       const message = drawWhatsAppMessage(item, link);
       window.open(`https://wa.me/91${phone}?text=${encodeURIComponent(message)}`, '_blank', 'noopener,noreferrer');
+      updateDrawShareStatus(item, true, shareButton, true);
     });
     const copyButton = document.createElement('button');
     copyButton.type = 'button';
@@ -150,10 +151,12 @@ function parentPhoneDigits(value) {
   const digits = String(value || '').replace(/\D/g, '');
   return /^[6-9]\d{9}$/.test(digits) ? digits : '';
 }
-async function updateDrawShareStatus(item, shared, button) {
-  button.disabled = true;
+async function updateDrawShareStatus(item, shared, button, openedFromWhatsApp = false) {
+  if (button) button.disabled = true;
   const message = document.getElementById('drawStatus');
-  message.textContent = `Saving ${item.childName}'s sharing status…`;
+  message.textContent = openedFromWhatsApp
+    ? `Saving ${item.childName}'s share status…`
+    : `Saving ${item.childName}'s sharing status…`;
   try {
     const response = await fetch('/api/admin/draw', {
       method: 'PATCH',
@@ -173,8 +176,12 @@ async function updateDrawShareStatus(item, shared, button) {
       : `Marked ${item.childName}'s link to resend.`;
   } catch (error) {
     message.textContent = error.message || 'Could not save this sharing status.';
+    if (openedFromWhatsApp) {
+      document.getElementById('drawWhatsAppStatus').textContent =
+        `WhatsApp was opened, but the checklist update failed: ${error.message || 'please try again.'}`;
+    }
   } finally {
-    button.disabled = false;
+    if (button) button.disabled = false;
   }
 }
 function drawWhatsAppMessage(item, link) {
@@ -205,6 +212,8 @@ function openNextDrawWhatsAppChat() {
     drawWhatsAppIndex < drawWhatsAppRecipients.length
       ? `Open next parent chat (${drawWhatsAppIndex + 1}/${drawWhatsAppRecipients.length})`
       : 'Finish sharing';
+  const registration = registrations.find(item => String(item.id) === String(recipient.giverRegistrationId));
+  if (registration) updateDrawShareStatus(registration, true, document.getElementById('nextDrawWhatsAppChat'), true);
 }
 function finishDrawWhatsAppQueue() {
   drawWhatsAppRecipients = [];
@@ -365,6 +374,7 @@ document.getElementById('startDrawWhatsAppQueue').addEventListener('click', () =
     }
     drawWhatsAppRecipients.push({
       childName: item.childName,
+      giverRegistrationId: assignment.giverRegistrationId,
       phone,
       link: `${window.location.origin}/santa.html?token=${encodeURIComponent(assignment.token)}`
     });
