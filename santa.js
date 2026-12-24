@@ -1,6 +1,8 @@
 const chitMessage = document.getElementById('chitMessage');
 const reveal = document.getElementById('reveal');
 const revealButton = document.getElementById('revealButton');
+const secretConfirmButton = document.getElementById('secretConfirmButton');
+const secretConfirmMessage = document.getElementById('secretConfirmMessage');
 const token = new URLSearchParams(window.location.search).get('token') || '';
 
 async function openChit() {
@@ -25,6 +27,11 @@ async function openChit() {
     revealButton.textContent = 'Try again';
   }
 }
+
+secretConfirmButton.addEventListener('click', () => {
+  secretConfirmButton.hidden = true;
+  secretConfirmMessage.hidden = false;
+});
 
 if (/^[a-f0-9]{64}$/.test(token)) {
   revealButton.addEventListener('click', openChit);

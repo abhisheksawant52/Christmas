@@ -28,13 +28,15 @@
     <p class="eyebrow">A LITTLE CHRISTMAS SURPRISE</p>
     <h1 id="chitTitle">Your Secret Santa <em>chit.</em></h1>
     <p id="chitMessage" class="chit-message" role="status" aria-live="polite">Tap below when you’re ready to reveal the Secret Santa name.</p>
-    <button class="reveal-button" id="revealButton" type="button" aria-controls="reveal">Reveal the name</button>
+    <button class="reveal-button" id="revealButton" type="button" aria-controls="reveal"><span class="reveal-button-star" aria-hidden="true">✦</span><span>Open your Secret Santa surprise</span><span class="reveal-button-star" aria-hidden="true">✦</span></button>
     <section id="reveal" class="reveal" hidden aria-live="polite">
       <p>Your child is bringing a gift for</p>
       <h2 id="recipientName"></h2>
       <p class="recipient-age" id="recipientAge"></p>
       <p class="recipient-home" id="recipientHome"></p>
       <p class="reminder">Keep the name a secret—and bring one neatly wrapped gift worth at least ₹200 to the celebration!</p>
+      <button class="secret-confirm-button" id="secretConfirmButton" type="button"><span aria-hidden="true">✦</span> Got it—I’ll keep it secret <span aria-hidden="true">✦</span></button>
+      <p class="secret-confirm-message" id="secretConfirmMessage" role="status" aria-live="polite" hidden>Wonderful! Keep the name a secret until the celebration.</p>
     </section>
     <p class="privacy">This link is private. Please don’t forward it to other families.</p>
     <section class="event-details" aria-label="Christmas celebration details">

@@ -5,6 +5,7 @@
 .gift-icon::after{content:"✧";top:19px;right:-25px;animation-delay:.7s}
 .reveal:not([hidden]){animation:reveal-enter .65s cubic-bezier(.2,.75,.25,1) both}
 .reveal:not([hidden]) h2{animation:name-reveal .7s cubic-bezier(.2,.75,.25,1) .12s both}
+.secret-confirm-message:not([hidden]){animation:reveal-enter .4s ease-out both}
 .event-title{max-width:470px;margin:22px auto 7px;color:#542326;font:700 clamp(29px,7vw,42px)/1.08 "Bodoni Moda",Georgia,serif;letter-spacing:-1px}
 .santa-scene{position:relative;width:min(100%,300px);height:clamp(170px,48vw,220px);margin:13px auto 0}
 .santa-figure{position:relative;z-index:1;display:block;width:auto;height:100%;margin:0 auto;object-fit:contain;filter:drop-shadow(0 10px 12px #54232620);transform-origin:50% 90%;animation:santa-greet 3.4s ease-in-out infinite}
@@ -13,6 +14,18 @@
 .star-two{top:53%;right:14%;animation-delay:.75s}
 .star-three{top:13%;right:25%;font-size:12px;animation-delay:1.3s}
 .gift-icon{margin:8px auto;font-size:34px}
+.reveal-button{animation:reveal-button-glow 2.4s ease-in-out infinite}
+.reveal-button-star{animation:reveal-button-twinkle 1.8s ease-in-out infinite}
+.reveal-button-star:last-child{animation-delay:.9s}
+
+@keyframes reveal-button-glow{
+  0%,100%{box-shadow:0 6px 18px #963a3433}
+  50%{box-shadow:0 8px 25px #b2813980}
+}
+@keyframes reveal-button-twinkle{
+  0%,100%{opacity:.65;transform:scale(.8) rotate(-12deg)}
+  50%{opacity:1;transform:scale(1.18) rotate(12deg)}
+}
 
 @keyframes chit-enter{
   from{opacity:0;transform:translateY(18px) scale(.985)}
@@ -45,7 +58,8 @@
 
 @media(prefers-reduced-motion:reduce){
   .chit-card,.gift-icon,.gift-icon::before,.gift-icon::after,
-  .reveal:not([hidden]),.reveal:not([hidden]) h2,.santa-figure,.santa-star{
+  .reveal:not([hidden]),.reveal:not([hidden]) h2,.santa-figure,.santa-star,
+  .reveal-button,.reveal-button-star,.secret-confirm-message:not([hidden]){
     animation:none!important;
     filter:none!important;
     opacity:1!important;
