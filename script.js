@@ -53,6 +53,7 @@ const countdownElements = {
   seconds: document.getElementById('countdownSeconds')
 };
 const countdownMessage = document.getElementById('countdownMessage');
+const registrationIsClosed = true;
 const registrationDeadline = Date.parse('2026-12-26T00:00:00+05:30');
 const eventStart = Date.parse('2026-12-27T16:00:00+05:30');
 let lastDisplayedNames = null;
@@ -78,7 +79,7 @@ function updateCountdownUnit(unit, value) {
 
 function updateRegistrationCountdown() {
   const now = Date.now();
-  const registrationClosed = now >= registrationDeadline;
+  const registrationClosed = registrationIsClosed || now >= registrationDeadline;
   const eventStarted = now >= eventStart;
   const countdownState = eventStarted ? 'event' : registrationClosed ? 'closed' : 'open';
   const stateMessage = eventStarted

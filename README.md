@@ -2,6 +2,8 @@
 
 The registration site stores entries in the connected Supabase Postgres database. The same project also runs locally with the Supabase environment variables.
 
+Public registration is currently closed: the homepage hides registration controls, and `POST /api/registrations` returns HTTP 410. Update both the homepage state and API handler before reopening registration.
+
 1. In the connected Supabase project, open **SQL Editor** and run `supabase/schema.sql` once. For an existing installation with the Secret Santa draw table already created, run the updated `supabase/secret_santa_draw.sql` to enable saved sharing status and private draw-reset history.
 2. Copy `.env.example` to `.env` and set `ADMIN_PASSWORD`, `SUPABASE_URL`, and `SUPABASE_SERVICE_ROLE_KEY`.
 3. In PowerShell, set those three environment variables for this session, then run `node server.js` and open `http://localhost:3000`.
